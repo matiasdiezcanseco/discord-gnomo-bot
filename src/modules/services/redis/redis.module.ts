@@ -24,6 +24,8 @@ class RedisLifecycle implements OnModuleDestroy {
         const url = config.get<string>('REDIS_URL')
         if (!url) return null
         const redis = new IORedis(url, {
+          // ioredis 6 defaults to RESP3; keep the RESP2 replies the code relies on.
+          protocol: 2,
           lazyConnect: true,
           maxRetriesPerRequest: 0,
           connectTimeout: 1000,
@@ -43,6 +45,7 @@ class RedisLifecycle implements OnModuleDestroy {
         } catch (error) {
           redis.disconnect()
           const cause = describeError(error)
+          // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: only the described cause is surfaced.
           throw new Error(
             `Redis unavailable at startup (${cause.code ?? cause.name}: ${cause.message})`,
           )
