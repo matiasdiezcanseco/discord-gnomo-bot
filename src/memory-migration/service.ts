@@ -240,6 +240,7 @@ export async function migrateLegacy(options: MigrationOptions, action: Migration
   } catch (error) {
     await db.execute(sql`ROLLBACK`).catch(() => undefined)
     if (commitAttempted)
+      // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: Drizzle errors carry SQL and parameters.
       throw new Error(
         'Migration commit outcome uncertain; inspect dry-run and rerun the same action',
       )
@@ -247,6 +248,7 @@ export async function migrateLegacy(options: MigrationOptions, action: Migration
     if (error instanceof Error && !(error instanceof DrizzleQueryError) && !('code' in error))
       throw error
     const cause = error instanceof DrizzleQueryError ? error.cause : error
+    // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: Drizzle errors carry SQL and parameters.
     throw new Error(
       `Migration transaction failed (${cause instanceof Error && 'code' in cause ? cause.code : 'unknown'}); no partial changes committed`,
     )

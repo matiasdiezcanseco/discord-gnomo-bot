@@ -9,7 +9,7 @@ async function main() {
   const { REDIS_URL, GUILD_ID, BOT_TOKEN, RUNTIME_CHANNEL_IDS } = process.env
   if (!REDIS_URL || !GUILD_ID || !BOT_TOKEN || !RUNTIME_CHANNEL_IDS)
     throw Error('Missing configured Redis, guild, bot token or pilot channels')
-  const redis = new Redis(REDIS_URL, { commandTimeout: 5000, maxRetriesPerRequest: 0 })
+  const redis = new Redis(REDIS_URL, { protocol: 2, commandTimeout: 5000, maxRetriesPerRequest: 0 })
   try {
     console.log(
       await transferLegacyReminders(redis, {
