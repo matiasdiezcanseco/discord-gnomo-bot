@@ -5,7 +5,12 @@ import { ConfigService } from '@nestjs/config'
 import type { Redis } from 'ioredis'
 import type { ExecutionContext } from '../src/conversation/catalog.js'
 import type { RequesterCooldown } from '../src/conversation/paid-generation.js'
-import { describeWindow, pollCapabilities, pollDraft, type Polls } from '../src/conversation/polls.js'
+import {
+  describeWindow,
+  pollCapabilities,
+  pollDraft,
+  type Polls,
+} from '../src/conversation/polls.js'
 import { discordPolls, pollEmoji } from '../src/modules/discord/polls.js'
 import { composeConversation } from '../src/modules/discord/conversation-composition.js'
 
