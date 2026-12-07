@@ -43,6 +43,7 @@ class RedisLifecycle implements OnModuleDestroy {
         } catch (error) {
           redis.disconnect()
           const cause = describeError(error)
+          // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: only the described cause is surfaced.
           throw new Error(
             `Redis unavailable at startup (${cause.code ?? cause.name}: ${cause.message})`,
           )
