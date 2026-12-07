@@ -89,6 +89,15 @@ ${dim(`[imagen adjunta: ${file}]`)}`,
             )
             .join('')}`,
         )
+      case 'poll':
+        return print(
+          `${green(`${session.bot.username} [encuesta → #${event.channelId}, ${event.draft.hours} h${event.draft.multiselect ? ', varias opciones' : ''}]>`)} ${event.draft.question}${event.draft.answers
+            .map(
+              (answer) => `
+  ${dim('○')} ${answer.emoji ? `${answer.emoji} ` : ''}${answer.text}`,
+            )
+            .join('')}`,
+        )
       case 'scheduled':
         return print(
           `${green(`${session.bot.username} [${event.kind === 'birthday' ? 'cumpleaños' : 'recordatorio'} → #${event.channelId}]>`)} ${render(event.content)}`,

@@ -30,6 +30,7 @@ import type { MemberDirectory } from './member-directory'
 import type { LiveMembers } from './live-members'
 import type { HistoryReader } from './channel-history'
 import type { Reactions } from './reactions'
+import type { Polls } from './polls'
 import type { VoicePlaybackDependencies } from './voice-playback'
 
 /**
@@ -40,6 +41,7 @@ export interface ConversationPlatform {
   reactions?(
     authorize: (invocation: Invocation, signal?: AbortSignal) => Promise<boolean>,
   ): Reactions
+  polls?(authorize: (invocation: Invocation, signal?: AbortSignal) => Promise<boolean>): Polls
   /** Live requester/bot access to the invocation channel, after deployment policy passed. */
   access(invocation: Invocation, signal?: AbortSignal): Promise<boolean>
   members: MemberDirectory
@@ -140,6 +142,13 @@ export function composeRuntimeConversation({
       members: platform.members,
       history,
       reactions: platform.reactions?.(reauthorize),
+      polls: {
+        polls: platform.polls?.(reauthorize),
+        cooldown: redis
+          ? redisCooldown(redis, settings.pollCooldownSeconds, 'gnomo:poll-quota:v1')
+          : undefined,
+        cooldownSeconds: settings.pollCooldownSeconds,
+      },
       search: browserbaseSearch(settings.searchApiKey),
       live: platform.live,
       web,

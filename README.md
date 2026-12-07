@@ -13,6 +13,16 @@ Unicode is the fallback. `message_react` targets the replied-to message, the cur
 request, or a message selected from the current channel's history. Reactions stay
 within the originating channel/thread and require an explicit request.
 
+Ask Gnomo for a poll, for example `@Gnomo haz una encuesta: ¿dónde comemos el viernes? pizza,
+sushi o pollada, 24 horas`. `poll_create` posts a native Discord poll in the current channel,
+replying to the request: 2-10 answers, 1-768 hours (24 by default), optional multi-choice and
+emoji per answer. Discord stores the votes, closes the poll and posts the result, so Gnomo keeps
+no poll state. Each user can create one poll per `POLL_COOLDOWN_SECONDS` (default 600, 10
+minutes; Redis key `gnomo:poll-quota:v1:<guild>:<user>`, `SET NX EX`); a refused or failed
+post gives the slot back, and without Redis no poll is created. `poll_results` reads the current votes of a poll in
+the same channel (the replied-to message, or one from history); counts are approximate until
+Discord finalizes them. The bot needs the SendPolls permission.
+
 Unprompted reactions keep the chat lively in channels listed in
 `AMBIENT_REACTION_CHANNEL_IDS` (comma-separated; empty or unset turns them off). Every 8-16
 human messages per channel, Gnomo reacts to the current message with the emoji that fits best.
@@ -81,7 +91,8 @@ variables. Missing capability configuration produces unavailable results.
 Enable Guilds, GuildMessages, MessageContent, GuildMembers, GuildPresences and
 GuildVoiceStates intents; enable privileged intents in the Discord developer portal.
 Grant ViewChannel, ReadMessageHistory, SendMessages/SendMessagesInThreads as needed, plus
-SendVoiceMessages for native voice messages and AddReactions for new emoji reactions
+SendVoiceMessages for native voice messages, SendPolls for polls and AddReactions for new emoji
+reactions
 ([Discord reaction API](https://github.com/discord/discord-api-docs/blob/main/developers/resources/message.mdx#create-reaction)).
 Private threads also require membership. Execution and delivery recheck effective
 permissions. No administrative permissions are needed. Role/everyone/here mentions
