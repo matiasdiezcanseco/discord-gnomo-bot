@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { z } from 'zod'
-import { createConversation, type Trace } from '../src/conversation/harness'
-import { Catalog, defineCapability } from '../src/conversation/catalog'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { discordHistory } from '../src/modules/discord/channel-history'
+import { createConversation, type Trace } from '../src/conversation/harness.js'
+import { Catalog, defineCapability } from '../src/conversation/catalog.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { discordHistory } from '../src/modules/discord/channel-history.js'
 import type { Client } from 'discord.js'
 
 const origin = {

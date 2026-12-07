@@ -1,6 +1,6 @@
 import { MessageFlags, PermissionFlagsBits, Routes, type Message } from 'discord.js'
-import type { ConfirmSend, Reply } from '../../conversation/harness'
-import type { VoiceFile, VoiceStage, VoiceStageResult } from '../../conversation/voice-playback'
+import type { ConfirmSend, Reply } from '../../conversation/harness.js'
+import type { VoiceFile, VoiceStage, VoiceStageResult } from '../../conversation/voice-playback.js'
 
 export function voiceFile(reply: Reply): VoiceFile | undefined {
   const file = reply.files?.length === 1 ? reply.files[0] : undefined

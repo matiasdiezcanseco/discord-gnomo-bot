@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { Catalog, defineCapability } from '../src/conversation/catalog'
-import { createConversation, looksLikeJson, type ModelInput } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import type { Invocation } from '../src/core/conversation/invocation'
+import { Catalog, defineCapability } from '../src/conversation/catalog.js'
+import { createConversation, looksLikeJson, type ModelInput } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 const invocation: Invocation = {
   messageId: '1',

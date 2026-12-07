@@ -1,11 +1,11 @@
-import { isAudioAttachment, type Invocation } from '../core/conversation/invocation'
-import type { Budget } from './budget'
-import type { Capability, ExecutionContext, ReplyFile } from './catalog'
-import { PartialResult } from './catalog'
-import type { ConversationPorts, ModelTurn, ToolResult, Trace } from './harness'
-import { describeError } from '../diagnostics'
-import type { VoicePlayback } from './voice-playback'
-import { audioIntentSchema, type AudioIntent } from './audio-intent'
+import { isAudioAttachment, type Invocation } from '../core/conversation/invocation.js'
+import type { Budget } from './budget.js'
+import type { Capability, ExecutionContext, ReplyFile } from './catalog.js'
+import { PartialResult } from './catalog.js'
+import type { ConversationPorts, ModelTurn, ToolResult, Trace } from './harness.js'
+import { describeError } from '../diagnostics.js'
+import type { VoicePlayback } from './voice-playback.js'
+import { audioIntentSchema, type AudioIntent } from './audio-intent.js'
 
 /** The only effect boundary. Neither model visibility nor validated input grants authorization. */
 export class Executor {

@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import axios, { AxiosInstance } from 'axios';
 import { ConfigService } from '@nestjs/config';
-import { LoggerService } from '../logger/logger.service';
+import { LoggerService } from '../logger/logger.service.js';
 
 @Injectable()
 export class BucketService {

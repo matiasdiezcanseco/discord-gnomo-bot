@@ -2,9 +2,9 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { sql } from 'drizzle-orm'
 import { Pool } from 'pg'
 import { config } from 'dotenv'
-import { memoryDatabase } from './connection'
-import { validateBaseline } from './baseline'
-import { databasePoolConfig } from './configuration'
+import { memoryDatabase } from './connection.js'
+import { validateBaseline } from './baseline.js'
+import { databasePoolConfig } from './configuration.js'
 
 /** Shared startup/operator migrator. A session lock serializes journal creation and adoption. */
 export async function migrateMemoryDatabase(pool: Pool) {
@@ -22,7 +22,7 @@ export async function migrateMemoryDatabase(pool: Pool) {
   }
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   config({ path: process.env.DB_ENV_FILE ?? ['.env.local', '.env'], quiet: true })
   let options
   try {

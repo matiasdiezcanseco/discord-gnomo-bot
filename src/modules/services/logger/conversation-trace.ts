@@ -1,5 +1,5 @@
 import type { Logger } from 'pino'
-import type { Trace } from '../../../conversation/harness'
+import type { Trace } from '../../../conversation/harness.js'
 
 /** Problems get a level you can filter on (`level>=40` in Fly logs); the happy path stays info. */
 export function traceLevel(trace: Trace): 'error' | 'warn' | 'info' {

@@ -1,9 +1,9 @@
 import { PermissionFlagsBits, type Client } from 'discord.js'
 import { z } from 'zod'
-import type { Invocation } from '../../core/conversation/invocation'
-import type { ExecutionContext } from '../../conversation/catalog'
-import type { PollDraft, Polls, PollSnapshot } from '../../conversation/polls'
-import { readBoundedBody } from '../../web/bounded-body'
+import type { Invocation } from '../../core/conversation/invocation.js'
+import type { ExecutionContext } from '../../conversation/catalog.js'
+import type { PollDraft, Polls, PollSnapshot } from '../../conversation/polls.js'
+import { readBoundedBody } from '../../web/bounded-body.js'
 
 const pollMessage = z.object({
   id: z.string(),

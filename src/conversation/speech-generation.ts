@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { GenerationRejected, paidGeneration, type RequesterCooldown } from './paid-generation'
-import { encodeOggOpus } from './ogg-opus'
-import { describeOggOpus, pcmVoiceMetadata, type VoiceMetadata } from './voice-message'
+import { GenerationRejected, paidGeneration, type RequesterCooldown } from './paid-generation.js'
+import { encodeOggOpus } from './ogg-opus.js'
+import { describeOggOpus, pcmVoiceMetadata, type VoiceMetadata } from './voice-message.js'
 
 export interface GeneratedSpeech {
   /** Ogg/Opus, the only container Discord accepts for voice messages. */

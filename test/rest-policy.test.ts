@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { REST, RateLimitError } from 'discord.js'
-import { DISCORD_REST } from '../src/modules/discord/rest-policy'
+import { DISCORD_REST } from '../src/modules/discord/rest-policy.js'
 
 function jsonResponse(value: unknown, init: Parameters<typeof Response.json>[1]) {
   const response = Response.json(value, init)

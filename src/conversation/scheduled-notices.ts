@@ -1,8 +1,8 @@
-import type Redis from 'ioredis'
+import type { Redis } from 'ioredis'
 import { createHash, randomUUID } from 'node:crypto'
-import type { Invocation } from '../core/conversation/invocation'
-import type { Reply } from './harness'
-import { reportError } from '../diagnostics'
+import type { Invocation } from '../core/conversation/invocation.js'
+import type { Reply } from './harness.js'
+import { reportError } from '../diagnostics.js'
 
 /** Trusted scheduler origin; never accepted by conversation capabilities. */
 export interface BirthdayOrigin {

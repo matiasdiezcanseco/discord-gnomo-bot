@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ConfigService } from '@nestjs/config'
 import pino from 'pino'
-import { MessageHandlerService } from '../src/modules/discord/message-handler.service'
-import { LoggerService } from '../src/modules/services/logger/logger.service'
-import type { DiscordService } from '../src/modules/discord/discord.service'
+import { MessageHandlerService } from '../src/modules/discord/message-handler.service.js'
+import { LoggerService } from '../src/modules/services/logger/logger.service.js'
+import type { DiscordService } from '../src/modules/discord/discord.service.js'
 import type { Message } from 'discord.js'
 
 test('rollout expands, pauses and resumes the sole receiver without legacy fallback', async () => {

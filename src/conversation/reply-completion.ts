@@ -1,6 +1,6 @@
-import type { Capability, ReplyFile } from './catalog'
-import type { ModelTurn, ToolResult } from './harness'
-import { voicePlaybackNotice, type VoicePlayback } from './voice-playback'
+import type { Capability, ReplyFile } from './catalog.js'
+import type { ModelTurn, ToolResult } from './harness.js'
+import { voicePlaybackNotice, type VoicePlayback } from './voice-playback.js'
 
 export interface Reply {
   content: string

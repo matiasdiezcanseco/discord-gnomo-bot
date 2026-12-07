@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { Pool } from 'pg'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
-import { migrateMemoryDatabase } from '../src/database/migrate'
+import { migrateMemoryDatabase } from '../src/database/migrate.js'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { createConversation, type Reply } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { memoryCapabilities } from '../src/conversation/explicit-memory'
-import { commandModel } from './command-model'
+import { createConversation, type Reply } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { memoryCapabilities } from '../src/conversation/explicit-memory.js'
+import { commandModel } from './command-model.js'
 
 /** Explicit-memory conversation over the given pool; each call is a fresh receiver instance. */
 function memoryApp(pool: Pool) {

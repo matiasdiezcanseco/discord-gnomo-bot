@@ -2,23 +2,23 @@ import { createHash, randomUUID } from 'node:crypto'
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import { and, desc, eq, sql } from 'drizzle-orm'
-import { memoryDatabase } from '../database/connection'
-import { channelMedia } from '../database/schema'
-import { defineCapability, type ExecutionContext } from './catalog'
-import type { Invocation } from '../core/conversation/invocation'
-import type { MemoryEmbedding } from './explicit-memory'
+import { memoryDatabase } from '../database/connection.js'
+import { channelMedia } from '../database/schema.js'
+import { defineCapability, type ExecutionContext } from './catalog.js'
+import type { Invocation } from '../core/conversation/invocation.js'
+import type { MemoryEmbedding } from './explicit-memory.js'
 import sharp from 'sharp'
-import type { VerifiedImage } from './attached-images'
-import type { ReplyFile } from './catalog'
-import type { ToolResult } from './harness'
-import { reportError } from '../diagnostics'
-import { channelObjectKey, type CatalogObjectStore } from './catalog-object-store'
+import type { VerifiedImage } from './attached-images.js'
+import type { ReplyFile } from './catalog.js'
+import type { ToolResult } from './harness.js'
+import { reportError } from '../diagnostics.js'
+import { channelObjectKey, type CatalogObjectStore } from './catalog-object-store.js'
 import {
   catalogEmbedding,
   catalogSimilarity,
   queryTerms as catalogQueryTerms,
   rankCatalog,
-} from './catalog-search'
+} from './catalog-search.js'
 
 export interface MediaDependencies {
   pool: Pool

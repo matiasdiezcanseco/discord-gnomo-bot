@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { MockLanguageModelV3 } from 'ai/test'
-import { aiSdkModel } from '../src/conversation/ai-sdk-model'
-import { createConversation } from '../src/conversation/harness'
+import { aiSdkModel } from '../src/conversation/ai-sdk-model.js'
+import { createConversation } from '../src/conversation/harness.js'
 
 test('AI SDK adapter delivers model text through the new invocation path without credentials', async () => {
   const replies: string[] = []

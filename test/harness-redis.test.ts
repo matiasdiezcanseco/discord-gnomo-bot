@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { randomUUID } from 'node:crypto'
-import { redisClaims } from '../src/conversation/redis-claims'
-import { createConversation } from '../src/conversation/harness'
-import type { Invocation } from '../src/core/conversation/invocation'
+import { redisClaims } from '../src/conversation/redis-claims.js'
+import { createConversation } from '../src/conversation/harness.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 test(
   'Redis atomically deduplicates concurrent events across clients and reconnects',

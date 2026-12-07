@@ -1,5 +1,5 @@
 import type { ConfigService } from '@nestjs/config'
-import { configuredFacts, enablement, runtimeSettings } from './runtime-settings'
+import { configuredFacts, enablement, runtimeSettings } from './runtime-settings.js'
 
 /**
  * One startup line answering "what is this process actually running with?". Booleans only for

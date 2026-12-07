@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import { config } from 'dotenv'
-import { CONSOLE_DEFAULTS } from './console-session'
+import { CONSOLE_DEFAULTS } from './console-session.js'
 
 /** Hosts that can only be this machine or its Docker Compose services. */
 const LOCAL_HOSTS = new Set([

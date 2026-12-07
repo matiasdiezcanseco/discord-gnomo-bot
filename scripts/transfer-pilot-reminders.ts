@@ -1,5 +1,5 @@
-import Redis from 'ioredis'
-import { transferLegacyReminders } from '../src/conversation/legacy-reminder-transfer'
+import { Redis } from 'ioredis'
+import { transferLegacyReminders } from '../src/conversation/legacy-reminder-transfer.js'
 
 async function main() {
   if (!process.argv.includes('--apply'))

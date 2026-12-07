@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { MockLanguageModelV3 } from 'ai/test'
-import { aiSdkModel } from '../src/conversation/ai-sdk-model'
-import { createConversation } from '../src/conversation/harness'
-import { normalizeInvocation } from '../src/modules/discord/normalize-invocation'
+import { aiSdkModel } from '../src/conversation/ai-sdk-model.js'
+import { createConversation } from '../src/conversation/harness.js'
+import { normalizeInvocation } from '../src/modules/discord/normalize-invocation.js'
 
 function setup() {
   const model = new MockLanguageModelV3({

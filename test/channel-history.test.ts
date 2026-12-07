@@ -3,11 +3,11 @@ import { test, type TestContext } from 'node:test'
 import { ConfigService } from '@nestjs/config'
 import { ChannelType, type Client } from 'discord.js'
 import { randomUUID } from 'node:crypto'
-import IORedis from 'ioredis'
+import { Redis as IORedis } from 'ioredis'
 import { MockLanguageModelV3 } from 'ai/test'
-import { aiSdkModel } from '../src/conversation/ai-sdk-model'
-import type Redis from 'ioredis'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
+import { aiSdkModel } from '../src/conversation/ai-sdk-model.js'
+import type { Redis } from 'ioredis'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
 
 const origin = {
   messageId: '900',

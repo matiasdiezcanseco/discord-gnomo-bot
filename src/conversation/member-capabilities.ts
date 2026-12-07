@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { defineCapability, partialResult } from './catalog'
-import { memberPageSchema, memberDetailSchema, type MemberDirectory } from './member-directory'
+import { defineCapability, partialResult } from './catalog.js'
+import { memberPageSchema, memberDetailSchema, type MemberDirectory } from './member-directory.js'
 
 export function memberCapabilities(directory: MemberDirectory) {
   return [

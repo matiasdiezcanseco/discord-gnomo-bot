@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import type { Invocation } from '../core/conversation/invocation'
-import type { ToolResult } from './harness'
-import type { VoicePlayback } from './voice-playback'
-import type { AudioIntent } from './audio-intent'
+import type { Invocation } from '../core/conversation/invocation.js'
+import type { ToolResult } from './harness.js'
+import type { VoicePlayback } from './voice-playback.js'
+import type { AudioIntent } from './audio-intent.js'
 
 export class PartialResult<T> {
   constructor(readonly value: T) {}
@@ -17,7 +17,7 @@ export interface ReplyFile {
   name: string
   attachment: Buffer
   /** Ogg/Opus audio to deliver as a Discord voice message: always sent alone, without text. */
-  voice?: import('./voice-message').VoiceMetadata
+  voice?: import('./voice-message.js').VoiceMetadata
 }
 
 export interface ExecutionContext {

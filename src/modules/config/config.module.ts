@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule as NestConfigModule } from '@nestjs/config'
 import { z } from 'zod'
-import { DEFAULT_OPENAI_MODEL } from './constants'
+import { DEFAULT_OPENAI_MODEL } from './constants.js'
 
 /**
  * Environment variables schema with Zod validation

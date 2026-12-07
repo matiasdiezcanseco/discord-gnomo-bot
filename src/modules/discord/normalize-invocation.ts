@@ -1,5 +1,5 @@
 import type { Message } from 'discord.js'
-import { isAudioAttachment, type Invocation } from '../../core/conversation/invocation'
+import { isAudioAttachment, type Invocation } from '../../core/conversation/invocation.js'
 
 type MessageEvent = Pick<
   Message,

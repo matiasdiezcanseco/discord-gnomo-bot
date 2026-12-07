@@ -1,8 +1,8 @@
 import { Global, Inject, Injectable, Module, OnModuleDestroy } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import IORedis from 'ioredis'
-import { ConfigModule } from '../../config/config.module'
-import { describeError, reportError } from '../../../diagnostics'
+import { Redis as IORedis } from 'ioredis'
+import { ConfigModule } from '../../config/config.module.js'
+import { describeError, reportError } from '../../../diagnostics.js'
 
 @Injectable()
 class RedisLifecycle implements OnModuleDestroy {

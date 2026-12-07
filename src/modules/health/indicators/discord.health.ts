@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { HealthIndicatorService } from '@nestjs/terminus'
-import { Transport } from '../../transport/transport'
+import { Transport } from '../../transport/transport.js'
 
 @Injectable()
 export class DiscordHealthIndicator {

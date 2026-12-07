@@ -3,8 +3,8 @@ import { test } from 'node:test'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { MessageFlags } from 'discord.js'
-import { createConversation, type ModelInput, type Reply } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
+import { createConversation, type ModelInput, type Reply } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
 import {
   fishAudioSpeech,
   fishAudioText,
@@ -12,19 +12,19 @@ import {
   openaiRealtimeSpeech,
   SpeechRejected,
   type SpeechGenerator,
-} from '../src/conversation/speech-generation'
+} from '../src/conversation/speech-generation.js'
 import {
   describeOggOpus,
   InvalidVoiceAudio,
   pcmVoiceMetadata,
-} from '../src/conversation/voice-message'
-import { encodeOggOpus } from '../src/conversation/ogg-opus'
-import type { RequesterCooldown } from '../src/conversation/paid-generation'
-import type { Invocation } from '../src/core/conversation/invocation'
-import { voiceFile, voiceMessageBody } from '../src/modules/discord/voice-reply'
+} from '../src/conversation/voice-message.js'
+import { encodeOggOpus } from '../src/conversation/ogg-opus.js'
+import type { RequesterCooldown } from '../src/conversation/paid-generation.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
+import { voiceFile, voiceMessageBody } from '../src/modules/discord/voice-reply.js'
 
 // 1.5 s of a 440 Hz tone followed by 1.5 s of silence, encoded by ffmpeg/libopus.
-const fixture = readFileSync(join(__dirname, 'fixtures', 'tone-then-silence.ogg'))
+const fixture = readFileSync(join(import.meta.dirname, 'fixtures', 'tone-then-silence.ogg'))
 
 const base: Invocation = {
   messageId: 'm1',

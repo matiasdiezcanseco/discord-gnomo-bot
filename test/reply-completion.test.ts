@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { z } from 'zod'
-import { defineCapability, type ReplyFile } from '../src/conversation/catalog'
-import type { ModelTurn, ToolResult } from '../src/conversation/harness'
-import { ReplyCompletion } from '../src/conversation/reply-completion'
+import { defineCapability, type ReplyFile } from '../src/conversation/catalog.js'
+import type { ModelTurn, ToolResult } from '../src/conversation/harness.js'
+import { ReplyCompletion } from '../src/conversation/reply-completion.js'
 
 const phrase = defineCapability({
   name: 'phrase',

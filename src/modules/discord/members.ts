@@ -1,8 +1,8 @@
 import { GatewayIntentBits, type Client } from 'discord.js'
 import { z } from 'zod'
 
-import type { MemberDirectory, MemberPage } from '../../conversation/member-directory'
-import { reportError } from '../../diagnostics'
+import type { MemberDirectory, MemberPage } from '../../conversation/member-directory.js'
+import { reportError } from '../../diagnostics.js'
 const wireMember = z.object({
   user: z.object({
     id: z.string(),

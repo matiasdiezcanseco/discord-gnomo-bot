@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { defineCapability, partialResult, type ExecutionContext } from './catalog'
-import { memberSchema } from './member-directory'
+import { defineCapability, partialResult, type ExecutionContext } from './catalog.js'
+import { memberSchema } from './member-directory.js'
 
 const pageInput = z.strictObject({
   limit: z.number().int().min(1).max(50).default(25),

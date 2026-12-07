@@ -1,7 +1,7 @@
 import { GatewayIntentBits, PermissionFlagsBits, type Client } from 'discord.js'
-import type { LiveMembers } from '../../conversation/live-members'
-import type { MemberDirectory } from '../../conversation/member-directory'
-import { reportError } from '../../diagnostics'
+import type { LiveMembers } from '../../conversation/live-members.js'
+import type { MemberDirectory } from '../../conversation/member-directory.js'
+import { reportError } from '../../diagnostics.js'
 
 /** Shown to the model with live results; shared by all transports. */
 export const PRESENCE_NOTE =

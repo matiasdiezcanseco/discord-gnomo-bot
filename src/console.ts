@@ -4,13 +4,16 @@ import { basename, extname } from 'node:path'
 import { NestFactory } from '@nestjs/core'
 import { resolve } from 'node:path'
 import { ConfigService } from '@nestjs/config'
-import { LoggerService } from './modules/services/logger/logger.service'
-import { logFile } from './modules/services/logger/logger.module'
-import { runtimeSummary } from './modules/config/runtime-summary'
-import { ConsoleSession, type ConsoleEvent } from './modules/console/console-session'
-import { ConsoleReceiver } from './modules/console/console-transport'
-import { loadConsoleEnvironment, LocalEnvironmentError } from './modules/console/local-environment'
-import type { Invocation } from './core/conversation/invocation'
+import { LoggerService } from './modules/services/logger/logger.service.js'
+import { logFile } from './modules/services/logger/logger.module.js'
+import { runtimeSummary } from './modules/config/runtime-summary.js'
+import { ConsoleSession, type ConsoleEvent } from './modules/console/console-session.js'
+import { ConsoleReceiver } from './modules/console/console-transport.js'
+import {
+  loadConsoleEnvironment,
+  LocalEnvironmentError,
+} from './modules/console/local-environment.js'
+import type { Invocation } from './core/conversation/invocation.js'
 
 const color = (code: number) => (text: string) =>
   process.stdout.isTTY ? `\x1b[${code}m${text}\x1b[0m` : text

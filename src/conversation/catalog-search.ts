@@ -1,7 +1,7 @@
 import { sql, type SQLWrapper } from 'drizzle-orm'
-import { reportError } from '../diagnostics'
-import type { ExecutionContext } from './catalog'
-import type { MemoryEmbedding } from './explicit-memory'
+import { reportError } from '../diagnostics.js'
+import type { ExecutionContext } from './catalog.js'
+import type { MemoryEmbedding } from './explicit-memory.js'
 
 /** Catalogs can fall back to term ranking when the embedding provider fails. */
 export async function catalogEmbedding(
