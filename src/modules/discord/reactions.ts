@@ -1,9 +1,9 @@
 import type { Client } from 'discord.js'
 import { z } from 'zod'
-import type { Invocation } from '../../core/conversation/invocation'
-import type { ExecutionContext } from '../../conversation/catalog'
-import type { Reactions } from '../../conversation/reactions'
-import { readBoundedBody } from '../../web/bounded-body'
+import type { Invocation } from '../../core/conversation/invocation.js'
+import type { ExecutionContext } from '../../conversation/catalog.js'
+import type { Reactions } from '../../conversation/reactions.js'
+import { readBoundedBody } from '../../web/bounded-body.js'
 
 const guildEmojis = z.array(
   z.object({

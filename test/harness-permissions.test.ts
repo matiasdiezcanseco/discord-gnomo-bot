@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { randomUUID } from 'node:crypto'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { ConfigService } from '@nestjs/config'
 import type { Client } from 'discord.js'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
 
 test(
   'composed pilot checks effective requester and bot permissions using authenticated IDs',

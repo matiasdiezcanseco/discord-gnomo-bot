@@ -1,12 +1,12 @@
-import type Redis from 'ioredis'
+import type { Redis } from 'ioredis'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import dayjs from 'dayjs'
-import utc from 'dayjs/plugin/utc'
-import timezone from 'dayjs/plugin/timezone'
-import type { Invocation } from '../core/conversation/invocation'
-import { defineCapability, type ReplyFile } from './catalog'
-import type { VoiceMetadata } from './voice-message'
+import utc from 'dayjs/plugin/utc.js'
+import timezone from 'dayjs/plugin/timezone.js'
+import type { Invocation } from '../core/conversation/invocation.js'
+import { defineCapability, type ReplyFile } from './catalog.js'
+import type { VoiceMetadata } from './voice-message.js'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)

@@ -9,8 +9,8 @@ import {
 } from '@nestjs/common'
 import pino from 'pino'
 import { ConfigService } from '@nestjs/config'
-import { LoggerService } from './logger.service'
-import { setDiagnosticsSink } from '../../../diagnostics'
+import { LoggerService } from './logger.service.js'
+import { setDiagnosticsSink } from '../../../diagnostics.js'
 
 /**
  * Logger module configuration

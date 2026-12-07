@@ -1,7 +1,7 @@
 import axios, { type AxiosInstance } from 'axios'
 import { z } from 'zod'
-import { defineCapability, partialResult, type ExecutionContext } from './catalog'
-import { reportError } from '../diagnostics'
+import { defineCapability, partialResult, type ExecutionContext } from './catalog.js'
+import { reportError } from '../diagnostics.js'
 
 const sourceSchema = z.strictObject({
   title: z.string(),

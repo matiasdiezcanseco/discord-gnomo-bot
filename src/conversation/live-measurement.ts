@@ -2,13 +2,13 @@ import 'reflect-metadata'
 import { config as loadEnv } from 'dotenv'
 import { writeFile, readFile } from 'node:fs/promises'
 import { Client, GatewayIntentBits } from 'discord.js'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { ConfigService } from '@nestjs/config'
-import { composeConversation } from '../modules/discord/conversation-composition'
-import { normalizeInvocation } from '../modules/discord/normalize-invocation'
-import { DISCORD_REST } from '../modules/discord/rest-policy'
-import { RuntimeMemory } from '../modules/discord/runtime-memory'
-import type { Trace } from './harness'
+import { composeConversation } from '../modules/discord/conversation-composition.js'
+import { normalizeInvocation } from '../modules/discord/normalize-invocation.js'
+import { DISCORD_REST } from '../modules/discord/rest-policy.js'
+import { RuntimeMemory } from '../modules/discord/runtime-memory.js'
+import type { Trace } from './harness.js'
 
 type Kind = 'simple' | 'tool' | 'compound'
 type Outcome = 'useful' | 'partial' | 'failure'
@@ -206,7 +206,7 @@ async function main() {
   }
 }
 
-if (require.main === module)
+if (import.meta.main)
   main().catch(() => {
     console.error(
       'Measurement stopped; verify configuration and provider availability. No success is inferred.',

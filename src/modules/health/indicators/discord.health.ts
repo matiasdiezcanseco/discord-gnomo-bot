@@ -1,20 +1,20 @@
 import { Injectable } from '@nestjs/common'
-import { HealthCheckError, HealthIndicatorResult } from '@nestjs/terminus'
-import { HealthIndicator } from '@nestjs/terminus'
-import { Transport } from '../../transport/transport'
+import { HealthIndicatorService } from '@nestjs/terminus'
+import { Transport } from '../../transport/transport.js'
 
 @Injectable()
-export class DiscordHealthIndicator extends HealthIndicator {
-  constructor(private readonly transport: Transport) {
-    super()
-  }
+export class DiscordHealthIndicator {
+  constructor(
+    private readonly transport: Transport,
+    private readonly indicator: HealthIndicatorService,
+  ) {}
 
-  async isHealthy(key: string = this.transport.name): Promise<HealthIndicatorResult> {
+  async isHealthy(key: string = this.transport.name) {
+    const check = this.indicator.check(key)
     try {
-      const isReady = this.transport.isReady()
-      return this.getStatus(key, isReady)
+      return this.transport.isReady() ? check.up() : check.down()
     } catch {
-      throw new HealthCheckError('Transport check failed', this.getStatus(key, false))
+      return check.down('Transport check failed')
     }
   }
 }

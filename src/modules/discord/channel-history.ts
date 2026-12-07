@@ -1,9 +1,9 @@
-import { readBoundedBody } from '../../web/bounded-body'
+import { readBoundedBody } from '../../web/bounded-body.js'
 import type { Client } from 'discord.js'
 import { z } from 'zod'
-import type { Invocation } from '../../core/conversation/invocation'
-import type { HistoryReader, HistoryResult } from '../../conversation/channel-history'
-import { reportError } from '../../diagnostics'
+import type { Invocation } from '../../core/conversation/invocation.js'
+import type { HistoryReader, HistoryResult } from '../../conversation/channel-history.js'
+import { reportError } from '../../diagnostics.js'
 
 const discordMessage = z.object({
   id: z.string(),

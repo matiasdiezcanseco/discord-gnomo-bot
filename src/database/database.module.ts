@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Pool } from 'pg'
-import { ConfigModule } from '../modules/config/config.module'
-import { databasePoolConfig, databaseVariables } from './configuration'
-import { migrateMemoryDatabase } from './migrate'
-import { describeError } from '../diagnostics'
+import { ConfigModule } from '../modules/config/config.module.js'
+import { databasePoolConfig, databaseVariables } from './configuration.js'
+import { migrateMemoryDatabase } from './migrate.js'
+import { describeError } from '../diagnostics.js'
 
 const DATABASE_STARTUP = Symbol('DATABASE_STARTUP')
 
@@ -30,6 +30,7 @@ const DATABASE_STARTUP = Symbol('DATABASE_STARTUP')
         } catch (error) {
           // Fail closed. Only the redacted error class/code/message is surfaced, never row data.
           const cause = describeError(error)
+          // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: the raw error may carry row data.
           throw new Error(
             `Startup migrations failed; application startup aborted. Check the direct DATABASE_URL and committed database schema. Cause: ${cause.name}${cause.code ? ` ${cause.code}` : ''}: ${cause.message}`,
           )

@@ -1,5 +1,5 @@
 import { DeleteObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
-import { readBoundedBody } from '../web/bounded-body'
+import { readBoundedBody } from '../web/bounded-body.js'
 
 /** Where a catalog's bytes live. */
 export interface CatalogObjectStore {

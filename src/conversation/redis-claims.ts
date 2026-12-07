@@ -1,5 +1,5 @@
-import type Redis from 'ioredis'
-import type { Invocation } from '../core/conversation/invocation'
+import type { Redis } from 'ioredis'
+import type { Invocation } from '../core/conversation/invocation.js'
 
 /** Fail closed on Redis failure; never release a claim after an uncertain side effect. */
 export function redisClaims(redis: Redis, namespace = 'gnomo:invocation:v1', ttlSeconds = 86400) {

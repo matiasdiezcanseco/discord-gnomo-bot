@@ -3,9 +3,9 @@ import { ConfigService } from '@nestjs/config'
 import { Pool } from 'pg'
 import { embed } from 'ai'
 import { openai } from '@ai-sdk/openai'
-import type { MemoryDependencies } from '../../conversation/explicit-memory'
-import { databasePoolConfig, databaseVariables } from '../../database/configuration'
-import { reportError } from '../../diagnostics'
+import type { MemoryDependencies } from '../../conversation/explicit-memory.js'
+import { databasePoolConfig, databaseVariables } from '../../database/configuration.js'
+import { reportError } from '../../diagnostics.js'
 
 /** Owns the runtime pool; the startup barrier handles schema, never legacy data import. */
 @Injectable()

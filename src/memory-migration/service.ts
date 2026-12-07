@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import type { Pool } from 'pg'
 import { and, eq, or, sql, DrizzleQueryError } from 'drizzle-orm'
-import type { MemoryEmbedding } from '../conversation/explicit-memory'
-import { memoryDatabase } from '../database/connection'
-import { memories } from '../database/schema'
-import { migrationEntries, type LegacyMemory } from './schema'
+import type { MemoryEmbedding } from '../conversation/explicit-memory.js'
+import { memoryDatabase } from '../database/connection.js'
+import { memories } from '../database/schema.js'
+import { migrationEntries, type LegacyMemory } from './schema.js'
 
 export type MigrationAction = 'dry-run' | 'backup' | 'import' | 'rollback'
 export interface MigrationOptions {
@@ -240,6 +240,7 @@ export async function migrateLegacy(options: MigrationOptions, action: Migration
   } catch (error) {
     await db.execute(sql`ROLLBACK`).catch(() => undefined)
     if (commitAttempted)
+      // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: Drizzle errors carry SQL and parameters.
       throw new Error(
         'Migration commit outcome uncertain; inspect dry-run and rerun the same action',
       )
@@ -247,6 +248,7 @@ export async function migrateLegacy(options: MigrationOptions, action: Migration
     if (error instanceof Error && !(error instanceof DrizzleQueryError) && !('code' in error))
       throw error
     const cause = error instanceof DrizzleQueryError ? error.cause : error
+    // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: Drizzle errors carry SQL and parameters.
     throw new Error(
       `Migration transaction failed (${cause instanceof Error && 'code' in cause ? cause.code : 'unknown'}); no partial changes committed`,
     )

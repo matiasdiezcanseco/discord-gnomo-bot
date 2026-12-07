@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { APICallError, generateImage, type ImageModel } from 'ai'
-import { GenerationRejected, paidGeneration, type RequesterCooldown } from './paid-generation'
+import { GenerationRejected, paidGeneration, type RequesterCooldown } from './paid-generation.js'
 
 export interface GeneratedImage {
   data: Buffer

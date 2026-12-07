@@ -2,21 +2,21 @@ import { createHash, randomUUID } from 'node:crypto'
 import { and, desc, eq, sql } from 'drizzle-orm'
 import type { Pool } from 'pg'
 import { z } from 'zod'
-import type { Invocation } from '../core/conversation/invocation'
-import { memoryDatabase } from '../database/connection'
-import { channelAudio } from '../database/schema'
-import { reportError } from '../diagnostics'
-import { defineCapability, type ExecutionContext } from './catalog'
+import type { Invocation } from '../core/conversation/invocation.js'
+import { memoryDatabase } from '../database/connection.js'
+import { channelAudio } from '../database/schema.js'
+import { reportError } from '../diagnostics.js'
+import { defineCapability, type ExecutionContext } from './catalog.js'
 import {
   channelObjectKey,
   type CatalogObjectReader,
   type CatalogObjectStore,
-} from './catalog-object-store'
-import { catalogEmbedding, catalogSimilarity, queryTerms, rankCatalog } from './catalog-search'
-import type { MemoryEmbedding } from './explicit-memory'
-import { generatedSpeechTranscript } from './paid-generation'
-import { loadAudioUpload, type AudioUploadDependencies } from './audio-upload'
-import { describeOggOpus, InvalidVoiceAudio } from './voice-message'
+} from './catalog-object-store.js'
+import { catalogEmbedding, catalogSimilarity, queryTerms, rankCatalog } from './catalog-search.js'
+import type { MemoryEmbedding } from './explicit-memory.js'
+import { generatedSpeechTranscript } from './paid-generation.js'
+import { loadAudioUpload, type AudioUploadDependencies } from './audio-upload.js'
+import { describeOggOpus, InvalidVoiceAudio } from './voice-message.js'
 
 export interface AudioDependencies {
   pool: Pool

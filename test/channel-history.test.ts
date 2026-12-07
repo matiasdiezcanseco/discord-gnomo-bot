@@ -3,11 +3,11 @@ import { test, type TestContext } from 'node:test'
 import { ConfigService } from '@nestjs/config'
 import { ChannelType, type Client } from 'discord.js'
 import { randomUUID } from 'node:crypto'
-import IORedis from 'ioredis'
+import { Redis as IORedis } from 'ioredis'
 import { MockLanguageModelV3 } from 'ai/test'
-import { aiSdkModel } from '../src/conversation/ai-sdk-model'
-import type Redis from 'ioredis'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
+import { aiSdkModel } from '../src/conversation/ai-sdk-model.js'
+import type { Redis } from 'ioredis'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
 
 const origin = {
   messageId: '900',
@@ -454,7 +454,7 @@ test(
 )
 
 test('history forwards cancellation through reauthorization and fetch, cancels an oversized streamed page', async () => {
-  const { discordHistory } = await import('../src/modules/discord/channel-history')
+  const { discordHistory } = await import('../src/modules/discord/channel-history.js')
   const controller = new AbortController()
   let cancelled = false
   const history = discordHistory(
@@ -494,7 +494,7 @@ test('history forwards cancellation through reauthorization and fetch, cancels a
 })
 
 test('history authorizes once per page, not twice for the first page', async () => {
-  const { discordHistory } = await import('../src/modules/discord/channel-history')
+  const { discordHistory } = await import('../src/modules/discord/channel-history.js')
   let checks = 0
   const message = (id: number) => ({
     id: String(id),

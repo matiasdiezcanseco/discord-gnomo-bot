@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { MockLanguageModelV3 } from 'ai/test'
-import { aiSdkModel } from '../src/conversation/ai-sdk-model'
-import { createConversation } from '../src/conversation/harness'
+import { aiSdkModel } from '../src/conversation/ai-sdk-model.js'
+import { createConversation } from '../src/conversation/harness.js'
 
 test('AI SDK adapter delivers model text through the new invocation path without credentials', async () => {
   const replies: string[] = []
@@ -37,7 +37,7 @@ test('AI SDK adapter delivers model text through the new invocation path without
 })
 
 test('controlled capability crosses AI SDK, catalog, executor and visible reply', async () => {
-  const { composeCapabilities } = await import('../src/conversation/capabilities')
+  const { composeCapabilities } = await import('../src/conversation/capabilities.js')
   let generated = 0
   const model = new MockLanguageModelV3({
     doGenerate: async () => ({

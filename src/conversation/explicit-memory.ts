@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto'
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import { and, asc, eq, gte, or, sql } from 'drizzle-orm'
-import { memoryDatabase } from '../database/connection'
-import { memories, memoryOperations, memoryRecord } from '../database/schema'
-import { defineCapability, type ExecutionContext } from './catalog'
-import type { Invocation } from '../core/conversation/invocation'
-import { reportError } from '../diagnostics'
+import { memoryDatabase } from '../database/connection.js'
+import { memories, memoryOperations, memoryRecord } from '../database/schema.js'
+import { defineCapability, type ExecutionContext } from './catalog.js'
+import type { Invocation } from '../core/conversation/invocation.js'
+import { reportError } from '../diagnostics.js'
 
 export interface MemoryEmbedding {
   /** Versioned model identity; never compare vectors from different models. */

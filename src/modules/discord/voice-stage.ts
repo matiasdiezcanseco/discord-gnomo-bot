@@ -12,8 +12,12 @@ import {
   type VoiceState,
 } from 'discord.js'
 import type { AudioPlayer, VoiceConnection } from '@discordjs/voice'
-import type { ExecutionContext } from '../../conversation/catalog'
-import type { VoiceLocation, VoiceStage, VoiceStageResult } from '../../conversation/voice-playback'
+import type { ExecutionContext } from '../../conversation/catalog.js'
+import type {
+  VoiceLocation,
+  VoiceStage,
+  VoiceStageResult,
+} from '../../conversation/voice-playback.js'
 
 function botVoicePermissionMessage(permissions: Readonly<PermissionsBitField>): string | undefined {
   const missing = permissions.missing(['ViewChannel', 'Connect', 'Speak'])
@@ -96,7 +100,7 @@ export function discordVoiceStage(
     if (!getCiphers().includes('aes-256-gcm'))
       throw new Error('Native voice encryption unavailable')
     // Import also loads the platform-specific DAVE binding. Leave ordinary chat working if it fails.
-    voice = createRequire(__filename)('@discordjs/voice')
+    voice = createRequire(import.meta.url)('@discordjs/voice')
   } catch (error) {
     onUnavailable(error)
     return undefined

@@ -1,7 +1,7 @@
-import { isAudioAttachment } from '../core/conversation/invocation'
-import type { SafeReader } from '../web/safe-reader'
-import type { ExecutionContext } from './catalog'
-import type { AudioUploadConverter } from './audio-upload-converter'
+import { isAudioAttachment } from '../core/conversation/invocation.js'
+import type { SafeReader } from '../web/safe-reader.js'
+import type { ExecutionContext } from './catalog.js'
+import type { AudioUploadConverter } from './audio-upload-converter.js'
 
 export interface AudioUploadDependencies {
   maxBytes: number

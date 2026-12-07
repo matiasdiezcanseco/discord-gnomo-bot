@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { Catalog, defineCapability, partialResult } from '../src/conversation/catalog'
+import { Catalog, defineCapability, partialResult } from '../src/conversation/catalog.js'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createConversation } from '../src/conversation/harness'
-import type { Invocation } from '../src/core/conversation/invocation'
+import { createConversation } from '../src/conversation/harness.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 export const invocation: Invocation = {
   messageId: '1',

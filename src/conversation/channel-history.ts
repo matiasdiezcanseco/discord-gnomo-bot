@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { defineCapability, partialResult, type ExecutionContext } from './catalog'
+import { defineCapability, partialResult, type ExecutionContext } from './catalog.js'
 
 export const channelMessage = z.strictObject({
   messageId: z.string(),

@@ -1,4 +1,4 @@
-import { DEFAULT_MAX_EXTERNAL_CALLS } from '../modules/config/constants'
+import { DEFAULT_MAX_EXTERNAL_CALLS } from '../modules/config/constants.js'
 
 export interface Clock {
   now(): number

@@ -1,7 +1,7 @@
-import { readBoundedBody } from '../web/bounded-body'
+import { readBoundedBody } from '../web/bounded-body.js'
 import { z } from 'zod'
-import { defineCapability, type ExecutionContext } from './catalog'
-import type { ToolResult } from './harness'
+import { defineCapability, type ExecutionContext } from './catalog.js'
+import type { ToolResult } from './harness.js'
 
 export interface CollectionSource {
   read(file: 'phrases.json' | 'images.json', signal: AbortSignal): Promise<string[]>

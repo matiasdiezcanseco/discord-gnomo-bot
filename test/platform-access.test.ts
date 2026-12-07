@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ChannelType, type Client } from 'discord.js'
-import { discordPlatform } from '../src/modules/discord/conversation-composition'
+import { discordPlatform } from '../src/modules/discord/conversation-composition.js'
 
 test('access reads members from the gateway cache instead of forcing REST lookups', async () => {
   const memberLookups: unknown[] = []

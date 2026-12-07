@@ -1,12 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { Cron } from '@nestjs/schedule'
 import { ConfigService } from '@nestjs/config'
-import type Redis from 'ioredis'
-import { ScheduledNotices } from '../../conversation/scheduled-notices'
-import { Transport } from '../transport/transport'
-import { LoggerService } from '../services/logger/logger.service'
-import { BucketService } from '../services/bucket/bucket.service'
-import { describeError } from '../../diagnostics'
+import type { Redis } from 'ioredis'
+import { ScheduledNotices } from '../../conversation/scheduled-notices.js'
+import { Transport } from '../transport/transport.js'
+import { LoggerService } from '../services/logger/logger.service.js'
+import { BucketService } from '../services/bucket/bucket.service.js'
+import { describeError } from '../../diagnostics.js'
 
 @Injectable()
 export class ReliableNoticesTask {

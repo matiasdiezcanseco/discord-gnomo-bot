@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { defineCapability, type ExecutionContext } from './catalog'
-import type { CooldownReservation, RequesterCooldown } from './paid-generation'
-import { DEFAULT_POLL_COOLDOWN_SECONDS } from '../modules/config/constants'
+import { defineCapability, type ExecutionContext } from './catalog.js'
+import type { CooldownReservation, RequesterCooldown } from './paid-generation.js'
+import { DEFAULT_POLL_COOLDOWN_SECONDS } from '../modules/config/constants.js'
 
 /** Discord's own poll limits; Discord stores the votes, closes the poll and posts the result. */
 export const POLL_LIMITS = {

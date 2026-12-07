@@ -1,4 +1,4 @@
-import type Redis from 'ioredis'
+import type { Redis } from 'ioredis'
 interface Reminder {
   id: string
   userId: string
@@ -8,7 +8,7 @@ interface Reminder {
   dueTime: number
   createdAt: number
 }
-import { ScheduledNotices } from './scheduled-notices'
+import { ScheduledNotices } from './scheduled-notices.js'
 
 /** Explicit operator operation, never startup work. Stop old-version workers before enabling pilot. */
 export async function transferLegacyReminders(

@@ -1,9 +1,9 @@
 import { ConfigService } from '@nestjs/config'
 import { Controller, Get } from '@nestjs/common'
 import { HealthCheck, HealthCheckService } from '@nestjs/terminus'
-import { RedisHealthIndicator } from './indicators/redis.health'
-import { DiscordHealthIndicator } from './indicators/discord.health'
-import { ExternalApiHealthIndicator } from './indicators/external-api.health'
+import { RedisHealthIndicator } from './indicators/redis.health.js'
+import { DiscordHealthIndicator } from './indicators/discord.health.js'
+import { ExternalApiHealthIndicator } from './indicators/external-api.health.js'
 
 @Controller('health')
 export class HealthController {

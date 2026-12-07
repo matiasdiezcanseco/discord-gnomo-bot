@@ -2,18 +2,18 @@ import 'reflect-metadata'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
-import { migrateMemoryDatabase } from '../src/database/migrate'
+import { migrateMemoryDatabase } from '../src/database/migrate.js'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { Pool } from 'pg'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { ConfigService } from '@nestjs/config'
 import type { Client } from 'discord.js'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
-import type { ConversationPorts, Reply } from '../src/conversation/harness'
-import { createConversation } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { commandModel } from './command-model'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
+import type { ConversationPorts, Reply } from '../src/conversation/harness.js'
+import { createConversation } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { commandModel } from './command-model.js'
 
 test('unconfigured memory is explicit and ordinary chat remains available', async () => {
   const replies: string[] = []
@@ -280,7 +280,7 @@ test(
 )
 
 test('memory_save labels validate server-side without a JSON Schema pattern sent to the model', async () => {
-  const { memoryCapabilities } = await import('../src/conversation/explicit-memory')
+  const { memoryCapabilities } = await import('../src/conversation/explicit-memory.js')
   const { z } = await import('zod')
   const save = memoryCapabilities(undefined, undefined).find((tool) => tool.name === 'memory_save')!
   // OpenAI answers a request carrying `^[^=;[\]\r\n]+$` as a pattern with an empty, "incomplete"

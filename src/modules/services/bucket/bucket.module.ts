@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { BucketService } from './bucket.service';
+import { BucketService } from './bucket.service.js';
 
 @Module({
   providers: [BucketService],

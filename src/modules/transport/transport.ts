@@ -1,5 +1,5 @@
-import type { BirthdaySource } from '../../conversation/birthdays'
-import type { ScheduledDelivery } from '../../conversation/scheduled-notices'
+import type { BirthdaySource } from '../../conversation/birthdays.js'
+import type { ScheduledDelivery } from '../../conversation/scheduled-notices.js'
 
 /**
  * Where invocations arrive and where replies/notices go: Discord in production, the terminal in

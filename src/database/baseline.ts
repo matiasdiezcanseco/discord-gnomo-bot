@@ -1,7 +1,7 @@
 import { getTableConfig } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
-import { memories, memoryOperations } from './schema'
-import type { memoryDatabase } from './connection'
+import { memories, memoryOperations } from './schema.js'
+import type { memoryDatabase } from './connection.js'
 
 const normalize = (text: string) => text.replace(/["\s]/g, '').replaceAll('public.', '')
 

@@ -6,10 +6,10 @@ import {
   assertLocalStorage,
   loadConsoleEnvironment,
   LocalEnvironmentError,
-} from '../src/modules/console/local-environment'
-import { ConsoleSession } from '../src/modules/console/console-session'
-import type { ExecutionContext } from '../src/conversation/catalog'
-import type { Invocation } from '../src/core/conversation/invocation'
+} from '../src/modules/console/local-environment.js'
+import { ConsoleSession } from '../src/modules/console/console-session.js'
+import type { ExecutionContext } from '../src/conversation/catalog.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 const local = 'redis://:gnomo123@127.0.0.1:6379/14'
 

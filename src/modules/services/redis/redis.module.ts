@@ -1,8 +1,8 @@
 import { Global, Inject, Injectable, Module, OnModuleDestroy } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import IORedis from 'ioredis'
-import { ConfigModule } from '../../config/config.module'
-import { describeError, reportError } from '../../../diagnostics'
+import { Redis as IORedis } from 'ioredis'
+import { ConfigModule } from '../../config/config.module.js'
+import { describeError, reportError } from '../../../diagnostics.js'
 
 @Injectable()
 class RedisLifecycle implements OnModuleDestroy {
@@ -43,6 +43,7 @@ class RedisLifecycle implements OnModuleDestroy {
         } catch (error) {
           redis.disconnect()
           const cause = describeError(error)
+          // eslint-disable-next-line preserve-caught-error -- Redacted on purpose: only the described cause is surfaced.
           throw new Error(
             `Redis unavailable at startup (${cause.code ?? cause.name}: ${cause.message})`,
           )

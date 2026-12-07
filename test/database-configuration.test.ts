@@ -2,8 +2,8 @@ import 'reflect-metadata'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ConfigService } from '@nestjs/config'
-import { RuntimeMemory } from '../src/modules/discord/runtime-memory'
-import { databasePoolConfig } from '../src/database/configuration'
+import { RuntimeMemory } from '../src/modules/discord/runtime-memory.js'
+import { databasePoolConfig } from '../src/database/configuration.js'
 
 const direct =
   'postgresql://owner:fixture@ep-fixture.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
