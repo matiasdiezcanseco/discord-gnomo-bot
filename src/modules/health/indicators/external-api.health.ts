@@ -1,26 +1,24 @@
 import { ConfigService } from '@nestjs/config'
 import { Injectable } from '@nestjs/common'
-import { HealthCheckError, HealthIndicatorResult } from '@nestjs/terminus'
-import { HealthIndicator } from '@nestjs/terminus'
+import { HealthIndicatorService } from '@nestjs/terminus'
 import { BucketService } from '../../services/bucket/bucket.service'
 
 @Injectable()
-export class ExternalApiHealthIndicator extends HealthIndicator {
+export class ExternalApiHealthIndicator {
   constructor(
     private readonly bucketService: BucketService,
     private readonly config: ConfigService,
-  ) {
-    super()
-  }
+    private readonly indicator: HealthIndicatorService,
+  ) {}
 
-  async isHealthy(key: string = 'external-api'): Promise<HealthIndicatorResult> {
-    if (!this.config.get<string>('BUCKET_URL'))
-      return this.getStatus(key, true, { configured: false })
+  async isHealthy(key: string = 'external-api') {
+    const check = this.indicator.check(key)
+    if (!this.config.get<string>('BUCKET_URL')) return check.up({ configured: false })
     try {
       await this.bucketService.ping()
-      return this.getStatus(key, true)
+      return check.up()
     } catch {
-      throw new HealthCheckError('External API check failed', this.getStatus(key, false))
+      return check.down('External API check failed')
     }
   }
 }

@@ -37,7 +37,7 @@ test('AI SDK adapter delivers model text through the new invocation path without
 })
 
 test('controlled capability crosses AI SDK, catalog, executor and visible reply', async () => {
-  const { composeCapabilities } = await import('../src/conversation/capabilities')
+  const { composeCapabilities } = await import('../src/conversation/capabilities.js')
   let generated = 0
   const model = new MockLanguageModelV3({
     doGenerate: async () => ({
