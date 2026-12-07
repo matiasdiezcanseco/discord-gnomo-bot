@@ -100,7 +100,6 @@ async function main() {
     ],
   })
   const redis = new Redis(process.env.T14_REDIS_URL!, {
-    protocol: 2,
     maxRetriesPerRequest: 1,
     connectTimeout: 3000,
   })

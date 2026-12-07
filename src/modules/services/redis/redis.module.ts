@@ -24,8 +24,6 @@ class RedisLifecycle implements OnModuleDestroy {
         const url = config.get<string>('REDIS_URL')
         if (!url) return null
         const redis = new IORedis(url, {
-          // ioredis 6 defaults to RESP3; keep the RESP2 replies the code relies on.
-          protocol: 2,
           lazyConnect: true,
           maxRetriesPerRequest: 0,
           connectTimeout: 1000,
