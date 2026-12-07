@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import type { ConversationPlatform } from '../../conversation/composition'
-import type { HistoryResult } from '../../conversation/channel-history'
-import type { MemberPage } from '../../conversation/member-directory'
-import type { Invocation } from '../../core/conversation/invocation'
-import type { SafeReader } from '../../web/safe-reader'
-import { HISTORY_LIMITS } from '../discord/channel-history'
-import { PRESENCE_NOTE, VOICE_NOTE } from '../discord/live-members'
-import type { VoicePlaybackDependencies } from '../../conversation/voice-playback'
+import type { ConversationPlatform } from '../../conversation/composition.js'
+import type { HistoryResult } from '../../conversation/channel-history.js'
+import type { MemberPage } from '../../conversation/member-directory.js'
+import type { Invocation } from '../../core/conversation/invocation.js'
+import type { SafeReader } from '../../web/safe-reader.js'
+import { HISTORY_LIMITS } from '../discord/channel-history.js'
+import { PRESENCE_NOTE, VOICE_NOTE } from '../discord/live-members.js'
+import type { VoicePlaybackDependencies } from '../../conversation/voice-playback.js'
 
 export interface ConsoleIdentity {
   id: string

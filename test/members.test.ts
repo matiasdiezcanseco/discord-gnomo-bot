@@ -3,9 +3,9 @@ import { test, after } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import { ConfigService } from '@nestjs/config'
 import { GatewayIntentBits, type Client } from 'discord.js'
-import Redis from 'ioredis'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
-import type { ModelInput, Reply } from '../src/conversation/harness'
+import { Redis } from 'ioredis'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
+import type { ModelInput, Reply } from '../src/conversation/harness.js'
 
 const ana = { user: { id: '111', username: 'ana', global_name: 'Ana' }, nick: 'Anita' }
 const clients: Redis[] = []

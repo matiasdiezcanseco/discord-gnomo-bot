@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Client } from 'discord.js'
 import { ConfigService } from '@nestjs/config'
-import type Redis from 'ioredis'
-import type { ExecutionContext } from '../src/conversation/catalog'
-import { discordReactions } from '../src/modules/discord/reactions'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
-import { normalizeInvocation } from '../src/modules/discord/normalize-invocation'
+import type { Redis } from 'ioredis'
+import type { ExecutionContext } from '../src/conversation/catalog.js'
+import { discordReactions } from '../src/modules/discord/reactions.js'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
+import { normalizeInvocation } from '../src/modules/discord/normalize-invocation.js'
 
 const invocation = {
   messageId: '900',

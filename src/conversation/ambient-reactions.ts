@@ -1,7 +1,7 @@
-import type Redis from 'ioredis'
+import type { Redis } from 'ioredis'
 import { generateText, Output, type LanguageModel } from 'ai'
 import { z } from 'zod'
-import { gnomoPersona } from './persona'
+import { gnomoPersona } from './persona.js'
 
 /** Human messages between unprompted reactions, inclusive. */
 export const AMBIENT_REACTION_RANGE = { min: 8, max: 16 } as const
@@ -77,10 +77,10 @@ export function aiSdkEmojiChooser(
       abortSignal: signal,
       maxRetries: 0,
       maxOutputTokens: 600,
-      system: instructions,
+      instructions,
       prompt: JSON.stringify({ message, customEmojis }),
       output: Output.object({ schema: choiceSchema }),
-      ...(reasoningEffort ? { providerOptions: { openai: { reasoningEffort } } } : {}),
+      reasoning: reasoningEffort,
     })
     return result.output.emoji.trim() || null
   }

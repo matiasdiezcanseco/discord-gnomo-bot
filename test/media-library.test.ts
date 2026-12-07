@@ -4,18 +4,21 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { Pool } from 'pg'
 import sharp from 'sharp'
-import { migrateMemoryDatabase } from '../src/database/migrate'
-import { createConversation, type ModelInput, type ModelTurn } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { mediaCapabilities, queryTerms, rankMedia } from '../src/conversation/media-library'
+import { migrateMemoryDatabase } from '../src/database/migrate.js'
+import { createConversation, type ModelInput, type ModelTurn } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { mediaCapabilities, queryTerms, rankMedia } from '../src/conversation/media-library.js'
 import {
   s3CatalogStore as s3MediaStore,
   type CatalogObjectStore as MediaObjectStore,
-} from '../src/conversation/catalog-object-store'
-import { queryTerms as catalogQueryTerms, rankCatalog } from '../src/conversation/catalog-search'
-import type { VerifiedImage } from '../src/conversation/attached-images'
-import type { Invocation } from '../src/core/conversation/invocation'
-import { normalizeInvocation, referencedImages } from '../src/modules/discord/normalize-invocation'
+} from '../src/conversation/catalog-object-store.js'
+import { queryTerms as catalogQueryTerms, rankCatalog } from '../src/conversation/catalog-search.js'
+import type { VerifiedImage } from '../src/conversation/attached-images.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
+import {
+  normalizeInvocation,
+  referencedImages,
+} from '../src/modules/discord/normalize-invocation.js'
 
 const owner = '100000000000000009'
 const invocation = (content: string, overrides: Partial<Invocation> = {}): Invocation => ({

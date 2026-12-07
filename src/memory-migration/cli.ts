@@ -1,8 +1,8 @@
 import { Pool } from 'pg'
 import { embed } from 'ai'
 import { openai } from '@ai-sdk/openai'
-import { migrateLegacy, type MigrationAction } from './service'
-import { databasePoolConfig } from '../database/configuration'
+import { migrateLegacy, type MigrationAction } from './service.js'
+import { databasePoolConfig } from '../database/configuration.js'
 
 /** Same entry point used by the executable; only external HTTP/output are injectable. */
 export async function migrationCli(
@@ -78,7 +78,7 @@ export async function migrationCli(
   }
 }
 
-if (require.main === module) {
+if (import.meta.main) {
   migrationCli(process.argv.slice(2)).catch((error) => {
     console.error(error instanceof Error ? error.message : 'Migration failed')
     process.exitCode = 1

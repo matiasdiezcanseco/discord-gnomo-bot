@@ -1,20 +1,20 @@
 import type { Client } from 'discord.js'
 import type { ConfigService } from '@nestjs/config'
-import type Redis from 'ioredis'
-import { effectiveChannelAccess } from './effective-channel-access'
-import { discordMembers } from './members'
-import { discordHistory } from './channel-history'
-import { discordReactions } from './reactions'
-import { discordLiveMembers } from './live-members'
-import type { ConversationPorts } from '../../conversation/harness'
-import type { MemoryDependencies } from '../../conversation/explicit-memory'
-import type { SafeReader } from '../../web/safe-reader'
-import type { VoiceStage } from '../../conversation/voice-playback'
-import { discordVoiceLocation } from './voice-stage'
+import type { Redis } from 'ioredis'
+import { effectiveChannelAccess } from './effective-channel-access.js'
+import { discordMembers } from './members.js'
+import { discordHistory } from './channel-history.js'
+import { discordReactions } from './reactions.js'
+import { discordLiveMembers } from './live-members.js'
+import type { ConversationPorts } from '../../conversation/harness.js'
+import type { MemoryDependencies } from '../../conversation/explicit-memory.js'
+import type { SafeReader } from '../../web/safe-reader.js'
+import type { VoiceStage } from '../../conversation/voice-playback.js'
+import { discordVoiceLocation } from './voice-stage.js'
 import {
   composeRuntimeConversation,
   type ConversationPlatform,
-} from '../../conversation/composition'
+} from '../../conversation/composition.js'
 
 export interface ConversationComposition {
   client: Client

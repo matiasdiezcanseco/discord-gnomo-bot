@@ -1,7 +1,7 @@
 import { ConfigService } from '@nestjs/config'
 import { Injectable } from '@nestjs/common'
 import { HealthIndicatorService } from '@nestjs/terminus'
-import { BucketService } from '../../services/bucket/bucket.service'
+import { BucketService } from '../../services/bucket/bucket.service.js'
 
 @Injectable()
 export class ExternalApiHealthIndicator {

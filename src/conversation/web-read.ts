@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { Parser } from 'htmlparser2'
-import { defineCapability, partialResult } from './catalog'
-import type { SafeReader } from '../web/safe-reader'
+import { defineCapability, partialResult } from './catalog.js'
+import type { SafeReader } from '../web/safe-reader.js'
 
 function explicitUrl(request: string, target: string) {
   try {

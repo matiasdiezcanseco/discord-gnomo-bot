@@ -1,5 +1,5 @@
-import type { ConversationPorts, ModelTurn } from '../src/conversation/harness'
-import type { Invocation } from '../src/core/conversation/invocation'
+import type { ConversationPorts, ModelTurn } from '../src/conversation/harness.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 /**
  * Test double for the LLM: fixed memory phrasings become the tool call a real model would choose

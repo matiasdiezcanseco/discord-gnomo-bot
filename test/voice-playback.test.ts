@@ -9,18 +9,18 @@ import {
   type Client,
   type Message,
 } from 'discord.js'
-import { composeCapabilities } from '../src/conversation/capabilities'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
 import {
   createConversation,
   type ConversationPorts,
   type ModelInput,
   type Reply,
-} from '../src/conversation/harness'
-import type { Invocation } from '../src/core/conversation/invocation'
-import type { VoicePlaybackDependencies } from '../src/conversation/voice-playback'
-import { replyWithPlayback } from '../src/modules/discord/voice-reply'
-import { discordVoiceLocation } from '../src/modules/discord/voice-stage'
-import type { HistoryResult } from '../src/conversation/channel-history'
+} from '../src/conversation/harness.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
+import type { VoicePlaybackDependencies } from '../src/conversation/voice-playback.js'
+import { replyWithPlayback } from '../src/modules/discord/voice-reply.js'
+import { discordVoiceLocation } from '../src/modules/discord/voice-stage.js'
+import type { HistoryResult } from '../src/conversation/channel-history.js'
 
 const invocation: Invocation = {
   messageId: 'message',

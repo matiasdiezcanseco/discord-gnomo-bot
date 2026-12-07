@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { ffmpegAudioConverter } from '../src/conversation/audio-upload-converter'
+import { ffmpegAudioConverter } from '../src/conversation/audio-upload-converter.js'
 
 const ffmpegTest = {
   skip:

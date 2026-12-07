@@ -1,5 +1,5 @@
-import type { ConversationPorts } from './harness'
-import type { MemberDirectory } from './member-directory'
+import type { ConversationPorts } from './harness.js'
+import type { MemberDirectory } from './member-directory.js'
 
 /** Only direct, whole-message requests grant authority. Model results and embedded syntax never do. */
 export function memberMentions(

@@ -1,20 +1,20 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import { Transport } from '../transport/transport'
-import { LoggerService } from '../services/logger/logger.service'
-import { ConsoleSession } from './console-session'
-import { normalizeInvocation } from '../discord/normalize-invocation'
-import { runtimeAllows } from '../../conversation/runtime-policy'
-import { birthdayStillDue, type BirthdaySource } from '../../conversation/birthdays'
+import { Transport } from '../transport/transport.js'
+import { LoggerService } from '../services/logger/logger.service.js'
+import { ConsoleSession } from './console-session.js'
+import { normalizeInvocation } from '../discord/normalize-invocation.js'
+import { runtimeAllows } from '../../conversation/runtime-policy.js'
+import { birthdayStillDue, type BirthdaySource } from '../../conversation/birthdays.js'
 import {
   isBirthday,
   NoticeFailure,
   type ScheduledDelivery,
   type ScheduledOrigin,
-} from '../../conversation/scheduled-notices'
-import type { createConversation } from '../../conversation/harness'
-import type { Invocation } from '../../core/conversation/invocation'
-import type { ReplyFile } from '../../conversation/catalog'
+} from '../../conversation/scheduled-notices.js'
+import type { createConversation } from '../../conversation/harness.js'
+import type { Invocation } from '../../core/conversation/invocation.js'
+import type { ReplyFile } from '../../conversation/catalog.js'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

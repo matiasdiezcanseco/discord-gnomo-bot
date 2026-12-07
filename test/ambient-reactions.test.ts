@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { randomUUID } from 'node:crypto'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { ConfigService } from '@nestjs/config'
 import pino from 'pino'
 import type { Client, Message } from 'discord.js'
@@ -10,11 +10,11 @@ import {
   redisReactionCountdown,
   resolveEmoji,
   type AmbientMessage,
-} from '../src/conversation/ambient-reactions'
-import { discordAmbientReactions } from '../src/modules/discord/ambient-reactions'
-import { MessageHandlerService } from '../src/modules/discord/message-handler.service'
-import { LoggerService } from '../src/modules/services/logger/logger.service'
-import type { DiscordService } from '../src/modules/discord/discord.service'
+} from '../src/conversation/ambient-reactions.js'
+import { discordAmbientReactions } from '../src/modules/discord/ambient-reactions.js'
+import { MessageHandlerService } from '../src/modules/discord/message-handler.service.js'
+import { LoggerService } from '../src/modules/services/logger/logger.service.js'
+import type { DiscordService } from '../src/modules/discord/discord.service.js'
 
 /** In-memory stand-in that runs the countdown script's logic on GET/SET semantics. */
 function fakeRedis() {

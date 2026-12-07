@@ -1,8 +1,8 @@
 import sharp from 'sharp'
-import { isAudioAttachment } from '../core/conversation/invocation'
-import type { ExecutionContext } from './catalog'
-import type { SafeReader } from '../web/safe-reader'
-import { reportError } from '../diagnostics'
+import { isAudioAttachment } from '../core/conversation/invocation.js'
+import type { ExecutionContext } from './catalog.js'
+import type { SafeReader } from '../web/safe-reader.js'
+import { reportError } from '../diagnostics.js'
 
 export interface VerifiedImage {
   bytes: Uint8Array

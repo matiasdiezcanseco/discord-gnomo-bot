@@ -1,23 +1,23 @@
-import { searchCapabilities, type PublicSearch } from './public-search'
+import { searchCapabilities, type PublicSearch } from './public-search.js'
 import { z } from 'zod'
-import { Catalog, defineCapability } from './catalog'
-import { memberCapabilities } from './member-capabilities'
-import type { MemberDirectory } from './member-directory'
-import { messagesHistory, type HistoryReader } from './channel-history'
-import { collectionCapabilities, type CollectionSource } from './collection-content'
-import { memoryCapabilities } from './explicit-memory'
-import { mediaCapabilities } from './media-library'
-import { audioCatalog } from './audio-catalog'
-import { webRead } from './web-read'
-import { safeReader, type SafeReader } from '../web/safe-reader'
-import { presenceCapability, voiceCapability, type LiveMembers } from './live-members'
-import { reminderCapability } from './reminders'
-import type { ScheduledNotices } from './scheduled-notices'
-import { imageCapability, type ImageGenerator } from './image-generation'
-import type { RequesterCooldown } from './paid-generation'
-import { speechCapability, type SpeechGenerator } from './speech-generation'
-import { reactionCapabilities, type Reactions } from './reactions'
-import { voicePlayCapability, type VoicePlaybackDependencies } from './voice-playback'
+import { Catalog, defineCapability } from './catalog.js'
+import { memberCapabilities } from './member-capabilities.js'
+import type { MemberDirectory } from './member-directory.js'
+import { messagesHistory, type HistoryReader } from './channel-history.js'
+import { collectionCapabilities, type CollectionSource } from './collection-content.js'
+import { memoryCapabilities } from './explicit-memory.js'
+import { mediaCapabilities } from './media-library.js'
+import { audioCatalog } from './audio-catalog.js'
+import { webRead } from './web-read.js'
+import { safeReader, type SafeReader } from '../web/safe-reader.js'
+import { presenceCapability, voiceCapability, type LiveMembers } from './live-members.js'
+import { reminderCapability } from './reminders.js'
+import type { ScheduledNotices } from './scheduled-notices.js'
+import { imageCapability, type ImageGenerator } from './image-generation.js'
+import type { RequesterCooldown } from './paid-generation.js'
+import { speechCapability, type SpeechGenerator } from './speech-generation.js'
+import { reactionCapabilities, type Reactions } from './reactions.js'
+import { voicePlayCapability, type VoicePlaybackDependencies } from './voice-playback.js'
 
 /**
  * Single composition point. A capability module owns its whole definition (identity, effect,
@@ -38,7 +38,7 @@ export interface CapabilityDependencies {
   images?: { generator?: ImageGenerator; cooldown?: RequesterCooldown }
   speech?: { generator?: SpeechGenerator; cooldown?: RequesterCooldown; cooldownMinutes?: number }
   voicePlayback?: VoicePlaybackDependencies & { savedCooldown?: RequesterCooldown }
-  extensions?: import('./catalog').Capability[]
+  extensions?: import('./catalog.js').Capability[]
 }
 export function composeCapabilities({
   collection,

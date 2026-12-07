@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { randomUUID } from 'node:crypto'
-import { createConversation, type ModelInput, type Reply } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { ImageRejected, type ImageGenerator } from '../src/conversation/image-generation'
-import { redisCooldown, type RequesterCooldown } from '../src/conversation/paid-generation'
-import type { Invocation } from '../src/core/conversation/invocation'
+import { createConversation, type ModelInput, type Reply } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { ImageRejected, type ImageGenerator } from '../src/conversation/image-generation.js'
+import { redisCooldown, type RequesterCooldown } from '../src/conversation/paid-generation.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 const base: Invocation = {
   messageId: 'm1',

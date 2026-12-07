@@ -6,10 +6,10 @@ import {
   type ModelTurn,
   type Reply,
   type Trace,
-} from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { bucketCollection } from '../src/conversation/collection-content'
-import type { Invocation } from '../src/core/conversation/invocation'
+} from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { bucketCollection } from '../src/conversation/collection-content.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 const invocation: Invocation = {
   messageId: 'm1',
@@ -278,8 +278,8 @@ import { once } from 'node:events'
 import { randomUUID } from 'node:crypto'
 import { ConfigService } from '@nestjs/config'
 import type { Client } from 'discord.js'
-import Redis from 'ioredis'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
+import { Redis } from 'ioredis'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
 
 test(
   'the real pilot composition delivers collection resources and claims a concurrent event once',

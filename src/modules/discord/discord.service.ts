@@ -1,14 +1,14 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common'
 import { Client, Events, GatewayIntentBits } from 'discord.js'
 import { ConfigService } from '@nestjs/config'
-import { LoggerService } from '../services/logger/logger.service'
-import { Transport } from '../transport/transport'
-import type { BirthdaySource } from '../../conversation/birthdays'
-import { discordScheduledDelivery } from './scheduled-delivery'
-import { describeError, redact } from '../../diagnostics'
-import { DISCORD_REST } from './rest-policy'
-import { clearStaleVoiceConnections, discordVoiceStage } from './voice-stage'
-import { runtimeSettings } from '../config/runtime-settings'
+import { LoggerService } from '../services/logger/logger.service.js'
+import { Transport } from '../transport/transport.js'
+import type { BirthdaySource } from '../../conversation/birthdays.js'
+import { discordScheduledDelivery } from './scheduled-delivery.js'
+import { describeError, redact } from '../../diagnostics.js'
+import { DISCORD_REST } from './rest-policy.js'
+import { clearStaleVoiceConnections, discordVoiceStage } from './voice-stage.js'
+import { runtimeSettings } from '../config/runtime-settings.js'
 
 @Injectable()
 export class DiscordService extends Transport implements OnModuleInit, OnModuleDestroy {

@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import type { Pool } from 'pg'
 import { and, eq, or, sql, DrizzleQueryError } from 'drizzle-orm'
-import type { MemoryEmbedding } from '../conversation/explicit-memory'
-import { memoryDatabase } from '../database/connection'
-import { memories } from '../database/schema'
-import { migrationEntries, type LegacyMemory } from './schema'
+import type { MemoryEmbedding } from '../conversation/explicit-memory.js'
+import { memoryDatabase } from '../database/connection.js'
+import { memories } from '../database/schema.js'
+import { migrationEntries, type LegacyMemory } from './schema.js'
 
 export type MigrationAction = 'dry-run' | 'backup' | 'import' | 'rollback'
 export interface MigrationOptions {

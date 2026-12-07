@@ -3,9 +3,9 @@ import { test } from 'node:test'
 import { randomUUID } from 'node:crypto'
 import { ConfigService } from '@nestjs/config'
 import { Collection, GatewayIntentBits, type Client } from 'discord.js'
-import type Redis from 'ioredis'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
-import type { Reply } from '../src/conversation/harness'
+import type { Redis } from 'ioredis'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
+import type { Reply } from '../src/conversation/harness.js'
 
 function fixture() {
   const intents = new Set<number>([

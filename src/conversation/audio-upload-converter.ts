@@ -3,8 +3,8 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
-import { encodeOggOpus } from './ogg-opus'
-import { pcmVoiceMetadata, type VoiceMetadata } from './voice-message'
+import { encodeOggOpus } from './ogg-opus.js'
+import { pcmVoiceMetadata, type VoiceMetadata } from './voice-message.js'
 
 type Conversion =
   | { outcome: 'converted'; bytes: Buffer; voice: VoiceMetadata }

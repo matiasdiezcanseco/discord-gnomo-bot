@@ -1,4 +1,4 @@
-import { NoticeFailure, ScheduledNotices, type BirthdayOrigin } from './scheduled-notices'
+import { NoticeFailure, ScheduledNotices, type BirthdayOrigin } from './scheduled-notices.js'
 
 export type BirthdaySource = () => Promise<unknown>
 export const discordId = /^\d{17,20}$/

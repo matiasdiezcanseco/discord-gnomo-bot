@@ -1,16 +1,16 @@
-import { isAudioAttachment, type Invocation } from '../core/conversation/invocation'
-import { Catalog, type Capability, type ExecutionContext } from './catalog'
-import type { HistoryResult } from './channel-history'
-import { Budget, systemClock, type Clock } from './budget'
-import { ReplyCompletion, type Reply } from './reply-completion'
-import { describeError, redact, type ErrorSummary } from '../diagnostics'
-import { Admission } from './admission'
-import { Executor } from './executor'
-import { AttachmentError, type VerifiedImage } from './attached-images'
-import { MAX_VOICE_CONNECT_TIMEOUT_MS } from '../modules/config/constants'
-import type { AudioIntent, AudioRequest } from './audio-intent'
+import { isAudioAttachment, type Invocation } from '../core/conversation/invocation.js'
+import { Catalog, type Capability, type ExecutionContext } from './catalog.js'
+import type { HistoryResult } from './channel-history.js'
+import { Budget, systemClock, type Clock } from './budget.js'
+import { ReplyCompletion, type Reply } from './reply-completion.js'
+import { describeError, redact, type ErrorSummary } from '../diagnostics.js'
+import { Admission } from './admission.js'
+import { Executor } from './executor.js'
+import { AttachmentError, type VerifiedImage } from './attached-images.js'
+import { MAX_VOICE_CONNECT_TIMEOUT_MS } from '../modules/config/constants.js'
+import type { AudioIntent, AudioRequest } from './audio-intent.js'
 
-export type { Reply } from './reply-completion'
+export type { Reply } from './reply-completion.js'
 /** Provider facts about one model call, for diagnostics only. */
 export interface ModelMeta {
   finishReason?: string

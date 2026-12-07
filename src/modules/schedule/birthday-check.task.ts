@@ -1,14 +1,14 @@
-import { runtimeAllows } from '../../conversation/runtime-policy'
+import { runtimeAllows } from '../../conversation/runtime-policy.js'
 import { Inject, Injectable } from '@nestjs/common'
 import { Cron } from '@nestjs/schedule'
-import type Redis from 'ioredis'
-import { Transport } from '../transport/transport'
-import { BucketService } from '../services/bucket/bucket.service'
-import { LoggerService } from '../services/logger/logger.service'
+import type { Redis } from 'ioredis'
+import { Transport } from '../transport/transport.js'
+import { BucketService } from '../services/bucket/bucket.service.js'
+import { LoggerService } from '../services/logger/logger.service.js'
 import { ConfigService } from '@nestjs/config'
-import { scheduleBirthdays } from '../../conversation/birthdays'
-import { ScheduledNotices } from '../../conversation/scheduled-notices'
-import { describeError } from '../../diagnostics'
+import { scheduleBirthdays } from '../../conversation/birthdays.js'
+import { ScheduledNotices } from '../../conversation/scheduled-notices.js'
+import { describeError } from '../../diagnostics.js'
 
 /** Sole producer for the configured group, including outside the conversation pilot. */
 @Injectable()

@@ -1,10 +1,10 @@
 import { z } from 'zod'
 import dayjs from 'dayjs'
-import utc from 'dayjs/plugin/utc'
-import timezone from 'dayjs/plugin/timezone'
-import { defineCapability } from './catalog'
-import type { Invocation } from '../core/conversation/invocation'
-import type { ScheduledNotices } from './scheduled-notices'
+import utc from 'dayjs/plugin/utc.js'
+import timezone from 'dayjs/plugin/timezone.js'
+import { defineCapability } from './catalog.js'
+import type { Invocation } from '../core/conversation/invocation.js'
+import type { ScheduledNotices } from './scheduled-notices.js'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)

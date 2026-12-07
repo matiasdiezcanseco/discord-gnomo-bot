@@ -5,10 +5,10 @@ import {
   enablement,
   runtimeSettings,
   type RuntimeFacts,
-} from '../src/modules/config/runtime-settings'
-import { runtimeSummary } from '../src/modules/config/runtime-summary'
-import { composeRuntimeConversation } from '../src/conversation/composition'
-import type { ModelInput } from '../src/conversation/harness'
+} from '../src/modules/config/runtime-settings.js'
+import { runtimeSummary } from '../src/modules/config/runtime-summary.js'
+import { composeRuntimeConversation } from '../src/conversation/composition.js'
+import type { ModelInput } from '../src/conversation/harness.js'
 
 const source = (values: Record<string, unknown>) => ({ get: (key: string) => values[key] })
 

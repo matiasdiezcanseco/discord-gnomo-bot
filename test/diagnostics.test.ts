@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { z } from 'zod'
-import { describeError, redact, reportError, setDiagnosticsSink } from '../src/diagnostics'
-import { createConversation, type Trace } from '../src/conversation/harness'
-import { Catalog, defineCapability } from '../src/conversation/catalog'
-import { traceLevel } from '../src/modules/services/logger/conversation-trace'
-import { runtimeSummary } from '../src/modules/config/runtime-summary'
-import type { Invocation } from '../src/core/conversation/invocation'
+import { describeError, redact, reportError, setDiagnosticsSink } from '../src/diagnostics.js'
+import { createConversation, type Trace } from '../src/conversation/harness.js'
+import { Catalog, defineCapability } from '../src/conversation/catalog.js'
+import { traceLevel } from '../src/modules/services/logger/conversation-trace.js'
+import { runtimeSummary } from '../src/modules/config/runtime-summary.js'
+import type { Invocation } from '../src/core/conversation/invocation.js'
 
 test('redact removes credentials, API keys and Discord tokens from log text', () => {
   // Assembled at runtime so secret scanners do not mistake the fixture for a real token.

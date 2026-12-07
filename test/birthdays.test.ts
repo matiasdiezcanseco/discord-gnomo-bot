@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { randomUUID } from 'node:crypto'
-import { scheduleBirthdays } from '../src/conversation/birthdays'
-import { ScheduledNotices } from '../src/conversation/scheduled-notices'
+import { scheduleBirthdays } from '../src/conversation/birthdays.js'
+import { ScheduledNotices } from '../src/conversation/scheduled-notices.js'
 
 const birthday = { id: '123456789012345678', name: 'Ana', date: '11-05' }
 const destination = { guildId: '123456789012345679', channelId: '123456789012345680' }
@@ -46,7 +46,7 @@ test(
 
 import type { ConfigService } from '@nestjs/config'
 import type { Client } from 'discord.js'
-import { discordScheduledDelivery } from '../src/modules/discord/scheduled-delivery'
+import { discordScheduledDelivery } from '../src/modules/discord/scheduled-delivery.js'
 
 function discordFixture() {
   const sent: unknown[] = []
@@ -316,11 +316,11 @@ test(
 )
 
 import { execFileSync } from 'node:child_process'
-import { BirthdayCheckTask } from '../src/modules/schedule/birthday-check.task'
-import { ReliableNoticesTask } from '../src/modules/schedule/reliable-notices.task'
-import type { Transport } from '../src/modules/transport/transport'
-import type { BucketService } from '../src/modules/services/bucket/bucket.service'
-import type { LoggerService } from '../src/modules/services/logger/logger.service'
+import { BirthdayCheckTask } from '../src/modules/schedule/birthday-check.task.js'
+import { ReliableNoticesTask } from '../src/modules/schedule/reliable-notices.task.js'
+import type { Transport } from '../src/modules/transport/transport.js'
+import type { BucketService } from '../src/modules/services/bucket/bucket.service.js'
+import type { LoggerService } from '../src/modules/services/logger/logger.service.js'
 
 test(
   'sole runtime birthday producer preserves nonpilot group greetings through the shared dispatcher',
@@ -417,8 +417,8 @@ test(
   },
 )
 
-import { createConversation } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
+import { createConversation } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
 
 test(
   'conversation/model cannot request a birthday recipient or arbitrary destination',

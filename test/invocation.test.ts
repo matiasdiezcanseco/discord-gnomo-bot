@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { respondToInvocation, type Invocation } from '../src/core/conversation/invocation'
-import { normalizeInvocation } from '../src/modules/discord/normalize-invocation'
+import { respondToInvocation, type Invocation } from '../src/core/conversation/invocation.js'
+import { normalizeInvocation } from '../src/modules/discord/normalize-invocation.js'
 
 test('only an explicit member mention in the configured server becomes an invocation', () => {
   const event = {

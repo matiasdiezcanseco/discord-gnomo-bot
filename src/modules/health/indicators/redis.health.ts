@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { HealthIndicatorService } from '@nestjs/terminus'
-import type Redis from 'ioredis'
+import type { Redis } from 'ioredis'
 @Injectable()
 export class RedisHealthIndicator {
   constructor(

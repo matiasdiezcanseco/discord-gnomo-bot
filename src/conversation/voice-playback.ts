@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { savedAudioSelector, type audioCatalog } from './audio-catalog'
-import { defineCapability, type ExecutionContext, type ReplyFile } from './catalog'
-import type { ToolResult } from './harness'
-import type { CooldownReservation, RequesterCooldown } from './paid-generation'
+import { savedAudioSelector, type audioCatalog } from './audio-catalog.js'
+import { defineCapability, type ExecutionContext, type ReplyFile } from './catalog.js'
+import type { ToolResult } from './harness.js'
+import type { CooldownReservation, RequesterCooldown } from './paid-generation.js'
 
 export type VoiceFile = ReplyFile & { voice: NonNullable<ReplyFile['voice']> }
 

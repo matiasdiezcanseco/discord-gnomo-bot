@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { Pool } from 'pg'
-import { ConfigModule } from '../modules/config/config.module'
-import { databasePoolConfig, databaseVariables } from './configuration'
-import { migrateMemoryDatabase } from './migrate'
-import { describeError } from '../diagnostics'
+import { ConfigModule } from '../modules/config/config.module.js'
+import { databasePoolConfig, databaseVariables } from './configuration.js'
+import { migrateMemoryDatabase } from './migrate.js'
+import { describeError } from '../diagnostics.js'
 
 const DATABASE_STARTUP = Symbol('DATABASE_STARTUP')
 

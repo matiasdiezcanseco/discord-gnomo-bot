@@ -8,17 +8,17 @@ test('production Nest composition starts paused without credentials, has one rec
     stdio: 'pipe',
   })
   const script = `
-    require('reflect-metadata');
-    const assert = require('node:assert/strict');
-    const { Client } = require('discord.js');
+    await import('reflect-metadata');
+    const { default: assert } = await import('node:assert/strict');
+    const { Client } = await import('discord.js');
     Client.prototype.login = async () => { throw Error('unexpected Discord login'); };
     global.fetch = async () => { throw Error('unexpected web/model request'); };
-    const { Pool } = require('pg');
+    const { Pool } = await import('pg');
     Pool.prototype.connect = () => { throw Error('unexpected database connection'); };
-    const { NestFactory } = require('@nestjs/core');
-    const { AppModule } = require('./dist/app.module');
-    const { DiscordService } = require('./dist/modules/discord/discord.service');
-    const { SchedulerRegistry } = require('@nestjs/schedule');
+    const { NestFactory } = await import('@nestjs/core');
+    const { AppModule } = await import('./dist/app.module.js');
+    const { DiscordService } = await import('./dist/modules/discord/discord.service.js');
+    const { SchedulerRegistry } = await import('@nestjs/schedule');
     (async () => {
       const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
       await app.init();
@@ -47,7 +47,11 @@ test('production Nest composition starts paused without credentials, has one rec
   env.RUNTIME_MODE = 'paused'
   env.NODE_ENV = 'production'
   assert.match(
-    execFileSync(process.execPath, ['-e', script], { env, encoding: 'utf8', timeout: 30000 }),
+    execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+      env,
+      encoding: 'utf8',
+      timeout: 30000,
+    }),
     /smoke passed/,
   )
 })
@@ -60,9 +64,9 @@ test(
       stdio: 'pipe',
     })
     const script = `
-    require('reflect-metadata');
-    const assert = require('node:assert/strict');
-    const { Client } = require('discord.js');
+    await import('reflect-metadata');
+    const { default: assert } = await import('node:assert/strict');
+    const { Client } = await import('discord.js');
     Client.prototype.login = async function() {
       this.user = { id: '99' };
       this.guilds.fetch = async () => ({ channels: { fetch: async () => ({
@@ -77,12 +81,12 @@ test(
       if (String(url).startsWith('https://discord.com/')) return Response.json([]);
       throw Error('unexpected external request: ' + url);
     };
-    const { Pool } = require('pg');
+    const { Pool } = await import('pg');
     Pool.prototype.connect = () => { throw Error('unexpected database connection'); };
-    const { NestFactory } = require('@nestjs/core');
-    const { AppModule } = require('./dist/app.module');
-    const { DiscordService } = require('./dist/modules/discord/discord.service');
-    const { SchedulerRegistry } = require('@nestjs/schedule');
+    const { NestFactory } = await import('@nestjs/core');
+    const { AppModule } = await import('./dist/app.module.js');
+    const { DiscordService } = await import('./dist/modules/discord/discord.service.js');
+    const { SchedulerRegistry } = await import('@nestjs/schedule');
     (async () => {
       const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
       try {
@@ -91,7 +95,7 @@ test(
         assert.equal(client.listenerCount('messageCreate'), 1);
         assert.deepEqual([...app.get(SchedulerRegistry).getCronJobs().keys()].sort(), ['birthday-check', 'reliable-notices']);
         const replies = [];
-        const event = { id: require('node:crypto').randomUUID(), guildId: 'g', channelId: 'c', content: '<@99> dame una frase',
+        const event = { id: crypto.randomUUID(), guildId: 'g', channelId: 'c', content: '<@99> dame una frase',
           createdTimestamp: Date.now(), author: {id:'u', username:'Ana', bot:false}, attachments: new Map(), channel: {},
           reply: async value => { replies.push(value); } };
         client.emit('messageCreate', event);
@@ -123,7 +127,11 @@ test(
     ])
       delete env[key]
     assert.match(
-      execFileSync(process.execPath, ['-e', script], { env, encoding: 'utf8', timeout: 15000 }),
+      execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+        env,
+        encoding: 'utf8',
+        timeout: 15000,
+      }),
       /active smoke passed/,
     )
   },
@@ -139,9 +147,9 @@ test(
     // A fresh numeric channel isolates this run's countdown key in the shared Redis.
     const channel = String(100000000000000000n + BigInt(Math.floor(Math.random() * 1e15)))
     const script = `
-    require('reflect-metadata');
-    const assert = require('node:assert/strict');
-    const { Client } = require('discord.js');
+    await import('reflect-metadata');
+    const { default: assert } = await import('node:assert/strict');
+    const { Client } = await import('discord.js');
     Client.prototype.login = async function() {
       this.user = { id: '99' };
       this.guilds.fetch = async () => ({ channels: { fetch: async () => ({
@@ -161,12 +169,12 @@ test(
       if (options && options.method === 'PUT' && target.startsWith('https://discord.com/')) { puts.push(target); return new Response(null, { status: 204 }); }
       throw Error('unexpected external request: ' + url);
     };
-    const { Pool } = require('pg');
+    const { Pool } = await import('pg');
     Pool.prototype.connect = () => { throw Error('unexpected database connection'); };
-    const { NestFactory } = require('@nestjs/core');
-    const { AppModule } = require('./dist/app.module');
-    const { DiscordService } = require('./dist/modules/discord/discord.service');
-    const Redis = require('ioredis');
+    const { NestFactory } = await import('@nestjs/core');
+    const { AppModule } = await import('./dist/app.module.js');
+    const { DiscordService } = await import('./dist/modules/discord/discord.service.js');
+    const { Redis } = await import('ioredis');
     (async () => {
       const app = await NestFactory.create(AppModule, { logger: false, abortOnError: false });
       const redis = new Redis(process.env.REDIS_URL);
@@ -218,7 +226,11 @@ test(
     ])
       delete env[key]
     assert.match(
-      execFileSync(process.execPath, ['-e', script], { env, encoding: 'utf8', timeout: 20000 }),
+      execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+        env,
+        encoding: 'utf8',
+        timeout: 20000,
+      }),
       /ambient smoke passed/,
     )
   },
@@ -238,11 +250,11 @@ test(
       stdio: 'pipe',
     })
     const script = `
-    require('reflect-metadata');
-    const assert = require('node:assert/strict');
-    const { Pool } = require('pg');
-    const { Client } = require('discord.js');
-      const { readMigrationFiles } = require('drizzle-orm/migrator');
+    await import('reflect-metadata');
+    const { default: assert } = await import('node:assert/strict');
+    const { Pool } = await import('pg');
+    const { Client } = await import('discord.js');
+      const { readMigrationFiles } = await import('drizzle-orm/migrator');
     let logins = 0;
     Client.prototype.login = async () => {
       logins++;
@@ -255,8 +267,8 @@ test(
       } finally { await db.end(); }
       return 'controlled';
     };
-    const { NestFactory } = require('@nestjs/core');
-    const { AppModule } = require('./dist/app.module');
+    const { NestFactory } = await import('@nestjs/core');
+    const { AppModule } = await import('./dist/app.module.js');
     (async () => {
       let app, failure;
       try { app = await NestFactory.create(AppModule,{logger:false,abortOnError:false}); await app.init(); }
@@ -272,7 +284,7 @@ test(
     })().catch(error=>{console.error(error);process.exit(1)});
   `
     const run = (failure = false) =>
-      execFileSync(process.execPath, ['-e', script], {
+      execFileSync(process.execPath, ['--input-type=module', '-e', script], {
         env: {
           ...process.env,
           DATABASE_URL: url,
@@ -323,9 +335,9 @@ test(
       stdio: 'pipe',
     })
     const script = `
-    require('reflect-metadata');
-    const assert = require('node:assert/strict');
-    const { Client } = require('discord.js');
+    await import('reflect-metadata');
+    const { default: assert } = await import('node:assert/strict');
+    const { Client } = await import('discord.js');
     Client.prototype.login = async () => { throw Error('unexpected Discord login'); };
     global.fetch = async url => {
       if (String(url) === 'https://collection.example/phrases.json') return Response.json(['Soy pequeño pero peligroso.']);
@@ -333,12 +345,12 @@ test(
       if (String(url) === 'https://api.openai.com/v1/responses') return Response.json({ id: 'resp_1', created_at: 0, model: 'gpt-4o-mini', status: 'completed', incomplete_details: null, output: [{ type: 'function_call', id: 'fc_1', call_id: 'call_1', name: 'collection_phrase', arguments: '{}', status: 'completed' }], usage: { input_tokens: 1, output_tokens: 1, input_tokens_details: { cached_tokens: 0 }, output_tokens_details: { reasoning_tokens: 0 } } });
       throw Error('unexpected external request: ' + url);
     };
-    const { NestFactory } = require('@nestjs/core');
-    const { ConsoleAppModule } = require('./dist/app.module');
-    const { ConsoleSession } = require('./dist/modules/console/console-session');
-    const { ConsoleReceiver } = require('./dist/modules/console/console-transport');
-    const { Transport } = require('./dist/modules/transport/transport');
-    const { SchedulerRegistry } = require('@nestjs/schedule');
+    const { NestFactory } = await import('@nestjs/core');
+    const { ConsoleAppModule } = await import('./dist/app.module.js');
+    const { ConsoleSession } = await import('./dist/modules/console/console-session.js');
+    const { ConsoleReceiver } = await import('./dist/modules/console/console-transport.js');
+    const { Transport } = await import('./dist/modules/transport/transport.js');
+    const { SchedulerRegistry } = await import('@nestjs/schedule');
     (async () => {
       const app = await NestFactory.create(ConsoleAppModule, { logger: false, abortOnError: false });
       try {
@@ -376,7 +388,11 @@ test(
     ])
       delete env[key]
     assert.match(
-      execFileSync(process.execPath, ['-e', script], { env, encoding: 'utf8', timeout: 30000 }),
+      execFileSync(process.execPath, ['--input-type=module', '-e', script], {
+        env,
+        encoding: 'utf8',
+        timeout: 30000,
+      }),
       /console smoke passed/,
     )
   },

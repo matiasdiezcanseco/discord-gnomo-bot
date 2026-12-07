@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ExecutionContext } from './catalog'
+import type { ExecutionContext } from './catalog.js'
 export const memberSchema = z.strictObject({
   id: z.string(),
   username: z.string(),

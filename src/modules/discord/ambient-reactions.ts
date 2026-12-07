@@ -1,10 +1,10 @@
 import type { Client } from 'discord.js'
 import type { ConfigService } from '@nestjs/config'
-import type Redis from 'ioredis'
+import type { Redis } from 'ioredis'
 import { openai } from '@ai-sdk/openai'
-import type { Invocation } from '../../core/conversation/invocation'
-import type { ExecutionContext } from '../../conversation/catalog'
-import { runtimeAllows } from '../../conversation/runtime-policy'
+import type { Invocation } from '../../core/conversation/invocation.js'
+import type { ExecutionContext } from '../../conversation/catalog.js'
+import { runtimeAllows } from '../../conversation/runtime-policy.js'
 import {
   aiSdkEmojiChooser,
   ambientReactions,
@@ -12,10 +12,10 @@ import {
   type AmbientMessage,
   type EmojiChooser,
   type ReactionCountdown,
-} from '../../conversation/ambient-reactions'
-import { runtimeSettings } from '../config/runtime-settings'
-import { discordPlatform } from './conversation-composition'
-import { discordReactions } from './reactions'
+} from '../../conversation/ambient-reactions.js'
+import { runtimeSettings } from '../config/runtime-settings.js'
+import { discordPlatform } from './conversation-composition.js'
+import { discordReactions } from './reactions.js'
 
 export interface AmbientReactionComposition {
   client: Client

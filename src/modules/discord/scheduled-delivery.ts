@@ -1,5 +1,5 @@
-import { effectiveChannelAccess } from './effective-channel-access'
-import { runtimeAllows } from '../../conversation/runtime-policy'
+import { effectiveChannelAccess } from './effective-channel-access.js'
+import { runtimeAllows } from '../../conversation/runtime-policy.js'
 import type { Client } from 'discord.js'
 import { ChannelType } from 'discord.js'
 import type { ConfigService } from '@nestjs/config'
@@ -8,9 +8,9 @@ import {
   NoticeFailure,
   type ScheduledDelivery,
   type ScheduledOrigin,
-} from '../../conversation/scheduled-notices'
-import { birthdayStillDue, type BirthdaySource } from '../../conversation/birthdays'
-import { reportError } from '../../diagnostics'
+} from '../../conversation/scheduled-notices.js'
+import { birthdayStillDue, type BirthdaySource } from '../../conversation/birthdays.js'
+import { reportError } from '../../diagnostics.js'
 
 export function discordScheduledDelivery(
   client: Client,

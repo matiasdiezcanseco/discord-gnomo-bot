@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import axios, { type AxiosAdapter, type CreateAxiosDefaults } from 'axios'
 import { MockLanguageModelV3 } from 'ai/test'
-import { aiSdkModel } from '../src/conversation/ai-sdk-model'
-import { createConversation, type Reply } from '../src/conversation/harness'
-import { composeCapabilities } from '../src/conversation/capabilities'
-import { browserbaseSearch } from '../src/conversation/public-search'
+import { aiSdkModel } from '../src/conversation/ai-sdk-model.js'
+import { createConversation, type Reply } from '../src/conversation/harness.js'
+import { composeCapabilities } from '../src/conversation/capabilities.js'
+import { browserbaseSearch } from '../src/conversation/public-search.js'
 
 const invocation = {
   messageId: 'm',
@@ -344,10 +344,10 @@ import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { randomUUID } from 'node:crypto'
 import { mock } from 'node:test'
-import Redis from 'ioredis'
+import { Redis } from 'ioredis'
 import { ConfigService } from '@nestjs/config'
 import type { Client } from 'discord.js'
-import { composeConversation } from '../src/modules/discord/conversation-composition'
+import { composeConversation } from '../src/modules/discord/conversation-composition.js'
 
 test(
   'composed pilot authorizes both searches through real HTTP and isolated Redis',

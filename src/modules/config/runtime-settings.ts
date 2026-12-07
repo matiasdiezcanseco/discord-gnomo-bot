@@ -6,7 +6,7 @@ import {
   DEFAULT_FISH_AUDIO_MODEL,
   MAX_VOICE_CONNECT_TIMEOUT_MS,
   DEFAULT_MAX_EXTERNAL_CALLS,
-} from './constants'
+} from './constants.js'
 
 /** Nest's ConfigService or any stand-in; values may be raw strings or already coerced. */
 export interface SettingsSource {

@@ -1,10 +1,10 @@
 import { NestFactory } from '@nestjs/core'
 import { ConfigService } from '@nestjs/config'
-import { AppModule } from './app.module'
-import { LoggerService } from './modules/services/logger/logger.service'
-import { runtimeSummary } from './modules/config/runtime-summary'
-import { describeError } from './diagnostics'
-import { DiscordService } from './modules/discord/discord.service'
+import { AppModule } from './app.module.js'
+import { LoggerService } from './modules/services/logger/logger.service.js'
+import { runtimeSummary } from './modules/config/runtime-summary.js'
+import { describeError } from './diagnostics.js'
+import { DiscordService } from './modules/discord/discord.service.js'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
