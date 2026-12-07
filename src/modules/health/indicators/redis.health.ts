@@ -1,19 +1,20 @@
 import { Inject, Injectable } from '@nestjs/common'
-import { HealthIndicator } from '@nestjs/terminus'
+import { HealthIndicatorService } from '@nestjs/terminus'
 import type Redis from 'ioredis'
 @Injectable()
-export class RedisHealthIndicator extends HealthIndicator {
-  constructor(@Inject('REDIS_CONNECTION') private readonly redis: Redis | null) {
-    super()
-  }
+export class RedisHealthIndicator {
+  constructor(
+    @Inject('REDIS_CONNECTION') private readonly redis: Redis | null,
+    private readonly indicator: HealthIndicatorService,
+  ) {}
   async isHealthy(key = 'redis') {
-    if (!this.redis)
-      return this.getStatus(key, true, { configured: false, admission: 'unavailable' })
+    const check = this.indicator.check(key)
+    if (!this.redis) return check.up({ configured: false, admission: 'unavailable' })
     try {
       await this.redis.ping()
-      return this.getStatus(key, true, { configured: true })
+      return check.up({ configured: true })
     } catch {
-      return this.getStatus(key, false)
+      return check.down()
     }
   }
 }

@@ -280,7 +280,7 @@ test(
 )
 
 test('memory_save labels validate server-side without a JSON Schema pattern sent to the model', async () => {
-  const { memoryCapabilities } = await import('../src/conversation/explicit-memory')
+  const { memoryCapabilities } = await import('../src/conversation/explicit-memory.js')
   const { z } = await import('zod')
   const save = memoryCapabilities(undefined, undefined).find((tool) => tool.name === 'memory_save')!
   // OpenAI answers a request carrying `^[^=;[\]\r\n]+$` as a pattern with an empty, "incomplete"

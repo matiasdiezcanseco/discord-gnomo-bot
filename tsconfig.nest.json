@@ -4,9 +4,7 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "noEmit": false,
-    "allowImportingTsExtensions": false,
-    "module": "commonjs",
-    "moduleResolution": "node"
+    "allowImportingTsExtensions": false
   },
   "include": [
     "src/**/*"

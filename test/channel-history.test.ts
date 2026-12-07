@@ -454,7 +454,7 @@ test(
 )
 
 test('history forwards cancellation through reauthorization and fetch, cancels an oversized streamed page', async () => {
-  const { discordHistory } = await import('../src/modules/discord/channel-history')
+  const { discordHistory } = await import('../src/modules/discord/channel-history.js')
   const controller = new AbortController()
   let cancelled = false
   const history = discordHistory(
@@ -494,7 +494,7 @@ test('history forwards cancellation through reauthorization and fetch, cancels a
 })
 
 test('history authorizes once per page, not twice for the first page', async () => {
-  const { discordHistory } = await import('../src/modules/discord/channel-history')
+  const { discordHistory } = await import('../src/modules/discord/channel-history.js')
   let checks = 0
   const message = (id: number) => ({
     id: String(id),

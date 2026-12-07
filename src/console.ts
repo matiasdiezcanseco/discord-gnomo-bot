@@ -40,7 +40,7 @@ const IMAGE_TYPES: Record<string, string> = {
 async function main() {
   loadConsoleEnvironment()
   // Imported only now: ConfigModule.forRoot reads and validates the environment at import time.
-  const { ConsoleAppModule } = await import('./app.module')
+  const { ConsoleAppModule } = await import('./app.module.js')
   // Same bootstrap as main.ts, minus the HTTP listener: init() runs migrations, Redis,
   // schedulers and every lifecycle hook exactly as in production.
   const app = await NestFactory.create(ConsoleAppModule, { bufferLogs: true })
