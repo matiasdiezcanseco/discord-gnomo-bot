@@ -22,3 +22,6 @@ export const MAX_VOICE_CONNECT_TIMEOUT_MS = 15000
  * the former 8 ran out before playback.
  */
 export const DEFAULT_MAX_EXTERNAL_CALLS = 16
+
+/** One poll per requester per window; POLL_COOLDOWN_SECONDS overrides it. */
+export const DEFAULT_POLL_COOLDOWN_SECONDS = 600

@@ -8,6 +8,7 @@ import type { SafeReader } from '../../web/safe-reader'
 import { HISTORY_LIMITS } from '../discord/channel-history'
 import { PRESENCE_NOTE, VOICE_NOTE } from '../discord/live-members'
 import type { VoicePlaybackDependencies } from '../../conversation/voice-playback'
+import type { PollDraft, Polls, PollSnapshot } from '../../conversation/polls'
 
 export interface ConsoleIdentity {
   id: string
@@ -18,6 +19,7 @@ export type ConsoleEvent =
   | { type: 'typing'; channelId: string }
   | { type: 'voice'; channelId: string; durationSecs: number }
   | { type: 'reply'; channelId: string; content: string; mentions: string[]; files?: string[] }
+  | { type: 'poll'; channelId: string; draft: PollDraft }
   | { type: 'scheduled'; channelId: string; content: string; kind: 'reminder' | 'birthday' }
   | { type: 'ignored'; reason: string }
   | { type: 'error'; message: string }
@@ -73,6 +75,7 @@ export class ConsoleSession {
   private readonly roster = new Map<string, ConsoleIdentity>()
   private readonly active = new Set<string>()
   private readonly files = new Map<string, { bytes: Buffer; contentType: string }>()
+  private readonly polls = new Map<string, { channelId: string; snapshot: PollSnapshot }>()
   private sequence = 0n
   private lastId = 0n
 
@@ -183,6 +186,47 @@ export class ConsoleSession {
     }
   }
 
+  /** Local polls: posted to the transcript and readable with zero votes (nobody votes here). */
+  pollStore(authorize: (invocation: Invocation, signal?: AbortSignal) => Promise<boolean>): Polls {
+    return {
+      create: async ({ invocation, signal }, draft) => {
+        signal.throwIfAborted()
+        if (!(await authorize(invocation, signal))) throw new Error('Poll permission denied')
+        const message = this.post(
+          this.bot,
+          [
+            `[encuesta] ${draft.question}`,
+            ...draft.answers.map(
+              (answer) => `- ${answer.emoji ? `${answer.emoji} ` : ''}${answer.text}`,
+            ),
+          ].join('\n'),
+          invocation.channelId,
+        )
+        this.polls.set(message.messageId, {
+          channelId: invocation.channelId,
+          snapshot: {
+            messageId: message.messageId,
+            question: draft.question,
+            answers: draft.answers.map((answer) => ({ text: answer.text, votes: 0 })),
+            totalVotes: 0,
+            multiselect: draft.multiselect,
+            finalized: false,
+            expiresAt: new Date(message.createdAt + draft.hours * 3600000).toISOString(),
+          },
+        })
+        this.output({ type: 'poll', channelId: invocation.channelId, draft })
+        return { status: 'created', messageId: message.messageId }
+      },
+      results: async ({ invocation, signal }, messageId) => {
+        signal.throwIfAborted()
+        if (!(await authorize(invocation, signal))) throw new Error('Poll permission denied')
+        const poll = this.polls.get(messageId)
+        if (!poll || poll.channelId !== invocation.channelId) return null
+        return { ...poll.snapshot, answers: poll.snapshot.answers.map((a) => ({ ...a })) }
+      },
+    }
+  }
+
   platform(): ConversationPlatform {
     const memberPage = (limit: number, after?: string): MemberPage => {
       const rows = this.members()
@@ -204,6 +248,7 @@ export class ConsoleSession {
     }
     return {
       voicePlayback: this.voicePlayback,
+      polls: (authorize) => this.pollStore(authorize),
       // The terminal user is always a member of the channel they type into.
       access: async (_invocation, signal) => {
         signal?.throwIfAborted()

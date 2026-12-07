@@ -6,6 +6,7 @@ import {
   DEFAULT_FISH_AUDIO_MODEL,
   MAX_VOICE_CONNECT_TIMEOUT_MS,
   DEFAULT_MAX_EXTERNAL_CALLS,
+  DEFAULT_POLL_COOLDOWN_SECONDS,
 } from './constants'
 
 /** Nest's ConfigService or any stand-in; values may be raw strings or already coerced. */
@@ -70,6 +71,7 @@ export function runtimeSettings(source: SettingsSource) {
       MAX_VOICE_CONNECT_TIMEOUT_MS,
     ),
     savedAudioCooldownSeconds: integer('SAVED_AUDIO_COOLDOWN_SECONDS', 60, 1, 3600),
+    pollCooldownSeconds: integer('POLL_COOLDOWN_SECONDS', DEFAULT_POLL_COOLDOWN_SECONDS, 1, 86400),
     audioUpload: {
       maxBytes: integer('AUDIO_UPLOAD_MAX_BYTES', 8 * 1024 * 1024, 1, 16 * 1024 * 1024),
       maxSeconds: integer('AUDIO_UPLOAD_MAX_SECONDS', 60, 1, 120),

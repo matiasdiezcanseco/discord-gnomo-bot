@@ -17,6 +17,7 @@ import { imageCapability, type ImageGenerator } from './image-generation'
 import type { RequesterCooldown } from './paid-generation'
 import { speechCapability, type SpeechGenerator } from './speech-generation'
 import { reactionCapabilities, type Reactions } from './reactions'
+import { pollCapabilities, type Polls } from './polls'
 import { voicePlayCapability, type VoicePlaybackDependencies } from './voice-playback'
 
 /**
@@ -28,6 +29,7 @@ export interface CapabilityDependencies {
   members?: MemberDirectory
   history?: HistoryReader
   reactions?: Reactions
+  polls?: { polls?: Polls; cooldown?: RequesterCooldown; cooldownSeconds?: number }
   search?: PublicSearch
   live?: Partial<LiveMembers>
   web?: SafeReader
@@ -45,6 +47,7 @@ export function composeCapabilities({
   members,
   history,
   reactions,
+  polls,
   search,
   live,
   web = safeReader(),
@@ -65,6 +68,7 @@ export function composeCapabilities({
   return new Catalog([
     ...extensions,
     ...reactionCapabilities(reactions),
+    ...pollCapabilities(polls?.polls, polls?.cooldown, polls?.cooldownSeconds),
     reminderCapability(notices),
     imageCapability(images?.generator, images?.cooldown),
     speechCapability(speech?.generator, speech?.cooldown, speech?.cooldownMinutes, !!voicePlayback),
