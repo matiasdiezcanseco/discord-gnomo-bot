@@ -159,3 +159,41 @@ test('normalization retains image and non-image attachments with the event times
     },
   ])
 })
+
+test('a same-channel reply to the bot is an invocation even without the tag', () => {
+  const event = {
+    id: 'm3',
+    guildId: 'g1',
+    channelId: 'thread3',
+    createdTimestamp: 789,
+    content: 'y eso por qué?',
+    author: { id: 'u3', username: 'Eva', bot: false },
+    attachments: new Map(),
+    reference: { channelId: 'thread3', messageId: 'bot-msg' },
+    mentions: { repliedUser: { id: '99' } },
+  }
+  assert.deepEqual(normalizeInvocation(event, 'g1', '99'), {
+    messageId: 'm3',
+    referencedMessageId: 'bot-msg',
+    guildId: 'g1',
+    channelId: 'thread3',
+    createdAt: 789,
+    content: 'y eso por qué?',
+    requester: { id: 'u3', username: 'Eva' },
+    attachments: [],
+  })
+  // A reply to someone else, or across channels, still needs the explicit mention.
+  assert.equal(
+    normalizeInvocation({ ...event, mentions: { repliedUser: { id: 'u1' } } }, 'g1', '99'),
+    null,
+  )
+  assert.equal(
+    normalizeInvocation(
+      { ...event, reference: { channelId: 'other', messageId: 'bot-msg' } },
+      'g1',
+      '99',
+    ),
+    null,
+  )
+  assert.equal(normalizeInvocation({ ...event, mentions: null }, 'g1', '99'), null)
+})

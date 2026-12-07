@@ -5,7 +5,7 @@ Asistente del servidor con el que los miembros conversan mediante menciones y al
 ## Lenguaje
 
 **Invocación**:
-Mensaje de un miembro que menciona al bot para dirigirle una petición.
+Mensaje de un miembro que menciona al bot, o que responde (con la función de respuesta de Discord) a un mensaje del bot en el mismo canal, para dirigirle una petición.
 _Evitar_: Comando, cuando se trata de una petición en lenguaje natural.
 
 **Respuesta de Gnomo**:

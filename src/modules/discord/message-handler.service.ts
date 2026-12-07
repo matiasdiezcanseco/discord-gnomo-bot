@@ -3,7 +3,7 @@ import { type Message } from 'discord.js'
 import { ConfigService } from '@nestjs/config'
 import { LoggerService } from '../services/logger/logger.service'
 import { DiscordService } from './discord.service'
-import { normalizeInvocation } from './normalize-invocation'
+import { addressesBot, normalizeInvocation } from './normalize-invocation'
 import { isAudioAttachment } from '../../core/conversation/invocation'
 import type { createConversation } from '../../conversation/harness'
 import { runtimeAllows } from '../../conversation/runtime-policy'
@@ -48,10 +48,10 @@ export class MessageHandlerService implements OnModuleInit, OnModuleDestroy {
       await this.referencedAttachments(message, guildId, botId),
     )
     if (!invocation || !runtimeAllows(this.config, invocation)) {
-      const tagged = !!botId && new RegExp(`<@!?${botId}>`).test(message.content ?? '')
-      // Messages addressed to the bot never count toward an unprompted reaction.
+      const tagged = !!botId && addressesBot(message, botId)
+      // Messages addressed to the bot (tag or reply) never count toward an unprompted reaction.
       if (!tagged && botId && guildId) this.observeAmbient(message, guildId)
-      // Only messages that tag the bot: "why didn't it answer?" must be answerable from the logs.
+      // Only messages addressed to the bot: "why didn't it answer?" must be answerable from the logs.
       if (tagged)
         this.logger.createLogger('receiver').info(
           {
@@ -126,7 +126,7 @@ export class MessageHandlerService implements OnModuleInit, OnModuleDestroy {
         log.warn({ ...ids, error: describeError(error) }, 'Ambient reaction failed'),
       )
   }
-  /** Same-channel attachment metadata for a tagged reply. */
+  /** Same-channel attachment metadata for a reply addressed to the bot. */
   private async referencedAttachments(
     message: Message,
     guildId: string | undefined,
@@ -140,7 +140,7 @@ export class MessageHandlerService implements OnModuleInit, OnModuleDestroy {
       message.author.bot ||
       !reference?.messageId ||
       reference.channelId !== message.channelId ||
-      !new RegExp(`<@!?${botId}>`).test(message.content ?? '') ||
+      !addressesBot(message, botId) ||
       [...message.attachments.values()].some(isAudioAttachment)
     )
       return []
